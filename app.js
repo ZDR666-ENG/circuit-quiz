@@ -2,7 +2,7 @@
 (function(){
   "use strict";
 
-  var STORE_KEY = "circuit30_v1";
+  var STORE_KEY = "circuit30_v2";
   // 状态：{ "dayIdx_qIdx": "correct" | "wrong" }
   var state = {};
   try {
@@ -11,11 +11,8 @@
 
   var currentDay = 0;   // DAYS 数组下标
   var currentQ = 0;     // 题目下标
-  var answered = false; // 当前题是否已作答
 
-  function save(){
-    localStorage.setItem(STORE_KEY, JSON.stringify(state));
-  }
+  function save(){ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
   function keyOf(day, q){ return day + "_" + q; }
   function statusOf(day, q){ return state[keyOf(day, q)] || null; }
   function dayMastered(day){
@@ -25,6 +22,12 @@
   }
   function totalCount(){ return DAYS.reduce(function(s,d){return s+d.questions.length;},0); }
   function totalMastered(){ return DAYS.reduce(function(s,d){return s+dayMastered(d);},0); }
+
+  function typeName(t){
+    if(t==="choice") return "选择题";
+    if(t==="fill")   return "填空题";
+    return "解答题";
+  }
 
   /* ---------- 视图切换 ---------- */
   function switchView(name){
@@ -58,7 +61,6 @@
       card.addEventListener("click", function(){ openDay(day.id); });
       grid.appendChild(card);
     });
-    // 总进度
     var t = totalCount(), tm = totalMastered();
     var pct = t ? Math.round(tm/t*100) : 0;
     document.getElementById("overall-fill").style.width = pct+"%";
@@ -84,9 +86,7 @@
     var day = DAYS[currentDay];
     var total = day.questions.length;
     var q = day.questions[currentQ];
-    answered = false;
 
-    // 进度
     var m = 0;
     for(var i=0;i<total;i++) if(statusOf(day.id,i)==="correct") m++;
     document.getElementById("q-progress-fill").style.width = Math.round(m/total*100)+"%";
@@ -97,8 +97,7 @@
     document.getElementById("btn-next").disabled = currentQ===total-1;
 
     var card = document.getElementById("q-card");
-    var tag = q.type==="choice" ? "选择题" : "计算 / 简答题";
-    var html = '<div class="q-tag">'+tag+'</div><div class="q-text">'+esc(q.q)+'</div>';
+    var html = '<div class="q-tag">'+typeName(q.type)+'</div><div class="q-text">'+esc(q.q)+'</div>';
 
     if(q.type==="choice"){
       html += '<div class="options" id="opts">';
@@ -109,6 +108,14 @@
       html += '</div>';
       html += '<div class="verdict" id="verdict"></div>';
       html += explainHTML(q);
+    } else if(q.type==="fill"){
+      html += '<div class="fill-box"><input id="fill-input" type="text" autocomplete="off" placeholder="在这里输入你的答案"></div>';
+      html += '<div class="fill-btns"><button class="btn primary" id="btn-fill-check">提交答案</button><button class="btn" id="btn-fill-giveup">我不会 / 看答案</button></div>';
+      html += '<div class="verdict" id="verdict"></div>';
+      html += explainHTML(q);
+      html += '<div class="self-grade" id="selfgrade" style="display:none">'+
+              '<button class="btn" id="sg-yes">✅ 其实我做对了</button>'+
+              '<button class="btn" id="sg-no">❌ 确实还不会</button></div>';
     } else {
       html += '<div class="reveal"><button class="btn primary" id="btn-reveal">显示答案与解析</button></div>';
       html += '<div class="verdict" id="verdict"></div>';
@@ -119,22 +126,37 @@
     }
     card.innerHTML = html;
 
-    // 若该题已有记录，恢复显示
     var st = statusOf(day.id, currentQ);
     if(st){
-      if(q.type==="choice"){
-        applyChoiceResult(q, st, true);
-      } else {
-        document.getElementById("btn-reveal").style.display="none";
-        card.querySelector(".explain").classList.add("show");
-        var sg = document.getElementById("selfgrade");
-        sg.style.display="none";
-        setVerdict(st==="correct" ? "✅ 已标记：我做对了" : "❌ 已标记：我还不会（在错题本）", st==="correct");
-        addRedoButton(card);
-      }
+      restoreResult(q, st);
     } else {
       bindQuestion(q, card);
     }
+  }
+
+  function restoreResult(q, st){
+    var card = document.getElementById("q-card");
+    if(q.type==="choice"){
+      card.querySelectorAll(".opt").forEach(function(btn){
+        var i = parseInt(btn.getAttribute("data-i"),10);
+        btn.disabled = true;
+        if(i === q.answer) btn.classList.add("right");
+      });
+      card.querySelector(".explain").classList.add("show");
+      setVerdict(st==="correct" ? "✅ 已记录：回答正确" : "❌ 已记录：回答错误", st==="correct");
+    } else if(q.type==="fill"){
+      var inp = card.querySelector("#fill-input");
+      if(inp){ inp.disabled = true; inp.value = st==="correct" ? (q.answerText||"") : ""; }
+      var btns = card.querySelector(".fill-btns"); if(btns) btns.style.display="none";
+      card.querySelector(".explain").classList.add("show");
+      setVerdict(st==="correct" ? "✅ 已记录：回答正确" : "❌ 已记录：还不会（在错题本）", st==="correct");
+    } else {
+      var r = card.querySelector("#btn-reveal"); if(r) r.style.display="none";
+      card.querySelector(".explain").classList.add("show");
+      var sg = card.querySelector(".self-grade"); if(sg) sg.style.display="none";
+      setVerdict(st==="correct" ? "✅ 已标记：我做对了" : "❌ 已标记：我还不会（在错题本）", st==="correct");
+    }
+    addRedoButton(card);
   }
 
   function bindQuestion(q, card){
@@ -145,9 +167,52 @@
           var ok = (i===q.answer);
           var st = ok ? "correct":"wrong";
           state[keyOf(DAYS[currentDay].id, currentQ)] = st; save();
-          applyChoiceResult(q, st, false, i);
+          card.querySelectorAll(".opt").forEach(function(b){
+            var j = parseInt(b.getAttribute("data-i"),10);
+            b.disabled = true;
+            if(j===q.answer) b.classList.add("right");
+            else if(!ok && j===i) b.classList.add("wrong");
+          });
+          card.querySelector(".explain").classList.add("show");
+          setVerdict(ok ? "✅ 回答正确！" : "❌ 回答错误，看下面的解析吧", ok);
+          addRedoButton(card);
         });
       });
+    } else if(q.type==="fill"){
+      var input = card.querySelector("#fill-input");
+      card.querySelector("#btn-fill-check").addEventListener("click", function(){
+        var val = input.value;
+        if(!val || !val.trim()){ setVerdict("请先输入答案", false); return; }
+        if(checkFillAnswer(val, q.answers||[q.answerText])){
+          state[keyOf(DAYS[currentDay].id, currentQ)] = "correct"; save();
+          input.disabled = true;
+          card.querySelector(".fill-btns").style.display="none";
+          card.querySelector(".explain").classList.add("show");
+          setVerdict("✅ 回答正确！", true);
+          addRedoButton(card);
+        } else {
+          setVerdict("❌ 还不对，再试一次（或点“我不会 / 看答案”）", false);
+        }
+      });
+      card.querySelector("#btn-fill-giveup").addEventListener("click", function(){
+        card.querySelector(".fill-btns").style.display="none";
+        input.disabled = true;
+        card.querySelector(".explain").classList.add("show");
+        document.getElementById("selfgrade").style.display="flex";
+      });
+      card.querySelector("#sg-yes").addEventListener("click", function(){
+        state[keyOf(DAYS[currentDay].id, currentQ)] = "correct"; save();
+        document.getElementById("selfgrade").style.display="none";
+        setVerdict("✅ 已记录：我做对了", true);
+        addRedoButton(card);
+      });
+      card.querySelector("#sg-no").addEventListener("click", function(){
+        state[keyOf(DAYS[currentDay].id, currentQ)] = "wrong"; save();
+        document.getElementById("selfgrade").style.display="none";
+        setVerdict("❌ 已记录：还不会（已加入错题本）", false);
+        addRedoButton(card);
+      });
+      input.addEventListener("keydown", function(e){ if(e.key==="Enter") card.querySelector("#btn-fill-check").click(); });
     } else {
       card.querySelector("#btn-reveal").addEventListener("click", function(){
         this.style.display="none";
@@ -155,38 +220,35 @@
         document.getElementById("selfgrade").style.display="flex";
       });
       card.querySelector("#sg-yes").addEventListener("click", function(){
-        recordCalc(true, card);
+        state[keyOf(DAYS[currentDay].id, currentQ)] = "correct"; save();
+        document.getElementById("selfgrade").style.display="none";
+        setVerdict("✅ 已记录：我做对了", true);
+        addRedoButton(card);
       });
       card.querySelector("#sg-no").addEventListener("click", function(){
-        recordCalc(false, card);
+        state[keyOf(DAYS[currentDay].id, currentQ)] = "wrong"; save();
+        document.getElementById("selfgrade").style.display="none";
+        setVerdict("❌ 已记录：我还不会（已加入错题本）", false);
+        addRedoButton(card);
       });
     }
   }
 
-  function recordCalc(ok, card){
-    var day = DAYS[currentDay];
-    state[keyOf(day.id, currentQ)] = ok?"correct":"wrong"; save();
-    document.getElementById("selfgrade").style.display="none";
-    setVerdict(ok ? "✅ 已记录：我做对了" : "❌ 已记录：我还不会（已加入错题本）", ok);
-    addRedoButton(card);
+  /* 填空题答案匹配：规范化后比较；纯数字答案也做数值相等判断 */
+  function normFill(s){
+    s = String(s).replace(/[！-～]/g, function(c){ return String.fromCharCode(c.charCodeAt(0)-0xfee0); });
+    return s.trim().replace(/\s+/g,'').toLowerCase();
   }
-
-  function applyChoiceResult(q, st, restoring, selIndex){
-    var card = document.getElementById("q-card");
-    card.querySelectorAll(".opt").forEach(function(btn){
-      var i = parseInt(btn.getAttribute("data-i"),10);
-      btn.disabled = true;
-      if(i === q.answer) btn.classList.add("right");
-      else if(!restoring && i === selIndex) btn.classList.add("wrong");
-    });
-    card.querySelector(".explain").classList.add("show");
-    setVerdict(
-      restoring
-        ? (st==="correct" ? "✅ 已记录：回答正确" : "❌ 已记录：回答错误")
-        : (st==="correct" ? "✅ 回答正确！" : "❌ 回答错误，看下面的解析吧"),
-      st==="correct"
-    );
-    addRedoButton(card);
+  function checkFillAnswer(input, answers){
+    var n = normFill(input);
+    if(!n) return false;
+    var inNum = n.match(/^-?\d+(\.\d+)?$/);
+    for(var i=0;i<answers.length;i++){
+      var a = normFill(answers[i]);
+      if(n === a) return true;
+      if(inNum && a.match(/^-?\d+(\.\d+)?$/) && parseFloat(inNum[0]) === parseFloat(a)) return true;
+    }
+    return false;
   }
 
   function setVerdict(msg, ok){
@@ -238,7 +300,7 @@
       var d = document.createElement("div");
       d.className="wrong-item";
       d.innerHTML =
-        '<div class="w-day">第 '+it.day.id+' 天 · '+it.day.title+' · 第 '+(it.i+1)+' 题</div>'+
+        '<div class="w-day">第 '+it.day.id+' 天 · '+it.day.title+' · 第 '+(it.i+1)+' 题 · '+typeName(it.q.type)+'</div>'+
         '<div class="w-q">'+esc(it.q.q)+'</div>'+
         (it.q.answerText ? '<div><b>答案：</b>'+esc(it.q.answerText)+'</div>' : '')+
         '<details style="margin-top:8px"><summary>查看解析</summary><div style="white-space:pre-wrap;margin-top:6px;color:#444">'+esc(it.q.explanation)+'</div></details>'+
