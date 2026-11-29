@@ -218,116 +218,93 @@ main{max-width:1000px;margin:0 auto;padding:24px 20px 80px}
 window.DAYS = window.DAYS || [];
 window.DAYS.push(
   {
-    id:1, title:"电路基本概念", sub:"单位、电荷与功率",
+    id:1, title:"第1章·电路变量与功率", sub:"参考方向、能量",
     questions:[
-      {type:"choice", q:"关于电流的方向，下列说法正确的是？", options:["电流方向就是电子定向移动的方向","电流方向规定为正电荷定向移动的方向","电流总是从电源负极流向正极","电路中没有电压也会有电流"], answer:1,
-       explanation:"习惯上规定：正电荷定向移动的方向为电流方向。\n电子带负电，实际移动方向与电流方向相反，所以 A 错。"},
-      {type:"fill", q:"电流的单位是 ____。", answers:["安培","A"], answerText:"安培（A）",
-       explanation:"电流的单位是安培（A）。伏特是电压单位，欧姆是电阻单位，瓦特是功率单位。"},
-      {type:"fill", q:"电压的单位是 ____。", answers:["伏特","V"], answerText:"伏特（V）",
-       explanation:"电压的单位是伏特（V）。"},
-      {type:"fill", q:"2A 的电流持续流过 5 秒，通过的电荷量是 ____ C。", answers:["10","10C","10库仑"], answerText:"10 C",
-       explanation:"用公式 Q = I·t = 2 × 5 = 10 C（库仑）。\n电荷量 = 电流 × 时间。"},
-      {type:"solve", q:"某电阻两端电压 10V，流过电流 2A，求它消耗的功率。", answerText:"20 W",
-       explanation:"解：P = V·I = 10 × 2 = 20 W。\n功率 = 电压 × 电流，这是最基本、用得最多的公式。"},
-      {type:"solve", q:"一台 1500W 的电热水器工作 2 小时，消耗多少度电（千瓦时）？", answerText:"3 度",
-       explanation:"解：先把瓦换成千瓦：1500W = 1.5 kW。\n电能 W = P·t = 1.5 × 2 = 3 kWh，也就是 3 度电。"},
-      {type:"solve", q:"一个灯泡接 220V 电压，电流为 0.5A，求它的功率。", answerText:"110 W",
-       explanation:"解：P = V·I = 220 × 0.5 = 110 W。"},
-      {type:"solve", q:"1 度电（1 kWh）等于多少焦耳？请写出计算过程。", answerText:"3.6×10⁶ J",
-       explanation:"解：1 kWh = 1000 W × 3600 s = 3.6×10⁶ J。\n1 度电 = 1 千瓦的电器工作 1 小时消耗的电能。"}
+      {type:"solve", q:"关联参考方向下，某元件电压 u=20V、电流 i=−4A，求它吸收的功率，并说明实际是吸收还是发出。", answerText:"−80 W，实际发出 80 W",
+       explanation:"解：P = u·i = 20×(−4) = −80 W。\n关联参考方向下 P<0，说明实际不是吸收而是发出 80W 功率。"},
+      {type:"solve", q:"某电阻两端电压 24V、流过电流 3A，求消耗功率；若电压不变而电流减半，功率变为多少？", answerText:"72 W；36 W",
+       explanation:"解：P = u·i = 24×3 = 72 W。\n电流减半：P = 24×1.5 = 36 W（功率也减半）。"},
+      {type:"fill", q:"电流 i=5A 持续流过 8 秒，通过的电荷量是 ____ C。", answers:["40","40C","40库仑"], answerText:"40 C",
+       explanation:"q = i·t = 5 × 8 = 40 C。"},
+      {type:"solve", q:"一台 2000W 的电热水器，每天使用 1.5 小时，一个月（30 天）共消耗多少度电？", answerText:"90 度",
+       explanation:"解：每天 2kW × 1.5h = 3 kWh；一个月 3×30 = 90 度。"},
+      {type:"solve", q:"非关联参考方向下，元件电压 u=10V、电流 i=−3A，求它吸收的功率并说明含义。", answerText:"30 W，实际吸收 30 W",
+       explanation:"解：非关联参考方向下 P = −u·i = −10×(−3) = 30 W。\nP>0 表示元件实际吸收 30W 功率。"},
+      {type:"solve", q:"一个额定 220V/100W 的白炽灯，求额定电流和它的电阻。", answerText:"≈0.45 A，484 Ω",
+       explanation:"解：I = P/U = 100/220 ≈ 0.45 A。\nR = U²/P = 220²/100 = 484 Ω。"},
+      {type:"fill", q:"1 焦耳 = 1 ____ · 秒（填单位）。", answers:["瓦","瓦特","W"], answerText:"瓦·秒",
+       explanation:"能量 = 功率 × 时间，1 J = 1 W·s。"},
+      {type:"solve", q:"某元件两端电压恒为 10V，流过电流 i(t)=2e^(−t) A，求 t=0 和 t→∞ 时它吸收的功率。", answerText:"20 W 和 0 W",
+       explanation:"解：P = u·i = 10×2e^(−t) = 20e^(−t)。\nt=0：P = 20 W；t→∞：e^(−∞)=0，故 P→0 W。"}
     ]
   },
   {
-    id:2, title:"欧姆定律", sub:"电压、电流、电阻的关系",
+    id:2, title:"第1章·欧姆定律与电阻", sub:"V=IR",
     questions:[
-      {type:"choice", q:"欧姆定律的表达式是？", options:["V = I·R","V = I/R","R = V·I","I = V·R"], answer:0,
-       explanation:"欧姆定律：V = I·R（电压 = 电流 × 电阻）。\n变形：I = V/R，R = V/I。"},
-      {type:"fill", q:"电阻 10Ω 两端加 5V 电压，流过它的电流是 ____ A。", answers:["0.5","0.5A"], answerText:"0.5 A",
-       explanation:"由欧姆定律 I = V/R = 5 / 10 = 0.5 A。"},
-      {type:"fill", q:"12V 电压下流过 3A 电流，该电阻的阻值是 ____ Ω。", answers:["4","4Ω"], answerText:"4 Ω",
-       explanation:"R = V/I = 12 / 3 = 4 Ω。"},
-      {type:"fill", q:"电阻的单位是 ____。", answers:["欧姆","Ω","欧"], answerText:"欧姆（Ω）",
-       explanation:"电阻的单位是欧姆（Ω）。"},
-      {type:"solve", q:"通过 20Ω 电阻的电流为 0.3A，求它两端的电压。", answerText:"6 V",
-       explanation:"解：V = I·R = 0.3 × 20 = 6 V。"},
-      {type:"solve", q:"6Ω 电阻接 12V 电源，求电流；若再串联一个 6Ω，电流变为多少？", answerText:"先 2 A，后 1 A",
-       explanation:"解：\n① 只有 6Ω：I = 12/6 = 2 A。\n② 再串 6Ω 后总电阻 R = 6+6 = 12Ω，I = 12/12 = 1 A。\n说明串联后电流变小。"},
-      {type:"solve", q:"4Ω 和 6Ω 电阻串联接 10V 电源，求总电阻和总电流。", answerText:"总电阻 10Ω，总电流 1A",
-       explanation:"解：\n总电阻 R = 4 + 6 = 10 Ω。\n总电流 I = V/R = 10/10 = 1 A。"},
-      {type:"solve", q:"100Ω 电阻两端电压 50V，求电流和功率。", answerText:"0.5 A，25 W",
-       explanation:"解：\n电流 I = V/R = 50/100 = 0.5 A。\n功率 P = V·I = 50 × 0.5 = 25 W（也可用 P = V²/R = 2500/100 = 25 W）。"}
+      {type:"solve", q:"一个 33Ω 电阻接 12V 电源，求流过它的电流（保留 3 位有效数字）。", answerText:"0.364 A",
+       explanation:"解：I = V/R = 12/33 ≈ 0.364 A。"},
+      {type:"solve", q:"一段导体接 100V 时电流为 4A，求它的电阻；若电压降到 25V，电流为多少？", answerText:"25 Ω；1 A",
+       explanation:"解：R = V/I = 100/4 = 25 Ω（电阻不变）。\n电压降到 25V：I = 25/25 = 1 A。"},
+      {type:"fill", q:"某电阻通过 0.4A 电流时两端压降为 12V，其阻值是 ____ Ω。", answers:["30","30Ω"], answerText:"30 Ω",
+       explanation:"R = V/I = 12/0.4 = 30 Ω。"},
+      {type:"solve", q:"一根电阻丝长度不变，把截面积减为原来的一半，它的电阻变为原来的几倍？", answerText:"2 倍",
+       explanation:"解：R = ρL/S，截面积 S 减半 → 电阻加倍，即变为原来的 2 倍。"},
+      {type:"solve", q:"一个 12V 电池内阻 0.5Ω，外接 5.5Ω 负载，求回路电流和负载两端的电压。", answerText:"2 A；11 V",
+       explanation:"解：总电阻 R = 0.5+5.5 = 6Ω，电流 I = 12/6 = 2 A。\n负载电压 U = 2×5.5 = 11 V（有 1V 压降落在内阻上）。"},
+      {type:"fill", q:"额定 220V/40W 的灯泡，正常发光时电流约为 ____ A（保留 2 位小数）。", answers:["0.18","0.18A"], answerText:"0.18 A",
+       explanation:"I = P/U = 40/220 ≈ 0.18 A。"},
+      {type:"solve", q:"4Ω 与 12Ω 电阻串联接 16V 电源，求每个电阻两端的电压。", answerText:"4 V 和 12 V",
+       explanation:"解：总电流 I = 16/(4+12) = 1 A。\nU₁ = 1×4 = 4 V，U₂ = 1×12 = 12 V。"},
+      {type:"solve", q:"某元件伏安特性为 u=4i+2i²，当 i=1A 时，求电压 u、静态电阻和动态电阻。", answerText:"6 V；静态 6Ω；动态 8Ω",
+       explanation:"解：u = 4×1 + 2×1² = 6 V。\n静态电阻 = u/i = 6/1 = 6 Ω。\n动态电阻 = du/di = 4+4i = 4+4 = 8 Ω（在 i=1A 处）。"}
     ]
   },
   {
-    id:3, title:"参考方向与功率", sub:"关联参考方向",
-    questions:[
-      {type:"choice", q:"关联参考方向下，P = V·I 为负值表示元件？", options:["吸收功率","发出功率","短路","开路"], answer:1,
-       explanation:"P < 0 表示元件向外发出功率，例如电池向外供电时就是发出功率。"},
-      {type:"fill", q:"关联参考方向下，P = V·I 为正值，表示元件 ____ 功率。", answers:["吸收","吸收功率"], answerText:"吸收",
-       explanation:"关联参考方向下 P > 0，说明元件吸收（消耗）功率，例如电阻就是吸收功率。"},
-      {type:"fill", q:"关联参考方向下，元件电压 10V、电流 2A，它吸收的功率是 ____ W。", answers:["20","20W"], answerText:"20 W",
-       explanation:"P = V·I = 10 × 2 = 20 W，为正值，表示吸收 20W。"},
-      {type:"fill", q:"功率的单位是 ____。", answers:["瓦特","W"], answerText:"瓦特（W）",
-       explanation:"功率的单位是瓦特（W）。"},
-      {type:"solve", q:"关联参考方向下，元件电压 5V、电流 3A，求它吸收的功率。", answerText:"15 W",
-       explanation:"解：P = V·I = 5 × 3 = 15 W。"},
-      {type:"solve", q:"关联参考方向下，元件电压为 −10V、电流为 2A，求它吸收的功率，并说明含义。", answerText:"−20 W，实际发出 20W",
-       explanation:"解：P = V·I = (−10) × 2 = −20 W。\nP 为负，表示实际不是吸收而是发出 20W 功率。"},
-      {type:"solve", q:"一个 100W 的灯泡每天亮 5 小时，一个月（30 天）共耗电多少度？", answerText:"15 度",
-       explanation:"解：\n每天耗电 W₁ = 0.1 kW × 5 h = 0.5 kWh。\n一个月 0.5 × 30 = 15 度。"},
-      {type:"solve", q:"一个电阻消耗功率 60W，电流为 2A，求它两端的电压。", answerText:"30 V",
-       explanation:"解：由 P = V·I，得 V = P/I = 60/2 = 30 V。"}
-    ]
-  },
-  {
-    id:4, title:"基尔霍夫电流定律 KCL", sub:"节点电流",
+    id:3, title:"第1章·基尔霍夫电流定律 KCL", sub:"节点电流",
     figs:{
       node:"<svg viewBox='0 0 300 180' xmlns='http://www.w3.org/2000/svg'><circle cx='150' cy='90' r='4.5' fill='#333'/><line x1='150' y1='90' x2='150' y2='20' stroke='#333' stroke-width='2'/><line x1='28' y1='90' x2='150' y2='90' stroke='#333' stroke-width='2'/><line x1='150' y1='90' x2='272' y2='90' stroke='#333' stroke-width='2'/><line x1='150' y1='90' x2='150' y2='160' stroke='#333' stroke-width='2'/><text x='162' y='50' font-size='14' fill='#333'>I₁</text><text x='64' y='80' font-size='14' fill='#333'>I₂</text><text x='232' y='80' font-size='14' fill='#333'>I₃</text><text x='162' y='144' font-size='14' fill='#333'>I₄</text></svg>"
     },
     questions:[
-      {type:"choice", q:"基尔霍夫电流定律（KCL）的物理本质是？", options:["能量守恒","电荷守恒","动量守恒","质量守恒"], answer:1,
-       explanation:"KCL 是电荷守恒定律的体现：电荷不能在节点处凭空产生或消失，所以流入等于流出。"},
-      {type:"fill", q:"KCL：流入节点的电流之和 = ____ 节点的电流之和。", answers:["流出"], answerText:"流出",
-       explanation:"KCL：在任一节点，流入的电流之和等于流出的电流之和。"},
-      {type:"fill", q:"如左图节点，I₁=3A、I₂=4A 流入，I₃=2A 流出，则 I₄（流出）= ____ A。", fig:"node", answers:["5","5A"], answerText:"5 A",
-       explanation:"由 KCL：流入 = 流出。\n3 + 4 = 2 + I₄，得 I₄ = 5 A。"},
-      {type:"fill", q:"如左图节点，I₁=5A、I₂=2A 流入，I₄=4A 流出，则 I₃（流出）= ____ A。", fig:"node", answers:["3","3A"], answerText:"3 A",
-       explanation:"由 KCL：5 + 2 = I₃ + 4，得 I₃ = 3 A。"},
-      {type:"fill", q:"串联电路中，各处电流的关系是 ____。", answers:["相等","相同"], answerText:"相等",
-       explanation:"串联电路只有一条路径，各处电流相等。"},
-      {type:"solve", q:"如左图节点，I₁=6A 流入，I₃=2A、I₄=1A 流出，求 I₂ 的大小和方向。", fig:"node", answerText:"3 A，流出",
-       explanation:"解：设 I₂ 流入为正。\n6 + I₂ = 2 + 1 = 3，得 I₂ = −3 A。\n负号表示方向与假设相反，即 I₂ 为 3A、方向流出。"},
-      {type:"solve", q:"如左图节点，I₁=4A、I₂=3A 流入，I₃=2A 流出，求 I₄。", fig:"node", answerText:"5 A，流出",
-       explanation:"解：4 + 3 = 2 + I₄，得 I₄ = 5 A（方向流出）。"},
-      {type:"solve", q:"如左图节点，I₁=4A 流入，I₂=1A、I₃=2A 流出，这三个数据满足 KCL 吗？", fig:"node", answerText:"不满足",
-       explanation:"解：流入 4A，流出 1 + 2 = 3A，两者不相等（4 ≠ 3），所以不满足 KCL。"},
-      {type:"solve", q:"如左图节点，I₁=5A、I₂=2A 流入，求 I₃ + I₄ 的和。", fig:"node", answerText:"7 A",
-       explanation:"解：由 KCL，流入 = 流出，即 I₃ + I₄ = I₁ + I₂ = 5 + 2 = 7 A。"}
+      {type:"solve", q:"如图节点，I₁=5A、I₂=3A 流入，I₃=2A 流出，求 I₄（流出）的大小。", fig:"node", answerText:"6 A",
+       explanation:"解：由 KCL 流入 = 流出：\n5 + 3 = 2 + I₄，得 I₄ = 6 A。"},
+      {type:"solve", q:"如图节点，已知 I₁=8A 流入、I₂=2A 流出、I₃=1A 流出，求 I₄ 的大小和方向。", fig:"node", answerText:"5 A，流出",
+       explanation:"解：设 I₄ 流入为正。\n8 = 2 + 1 + I₄ 出 → I₄(出) = 8 − 3 = 5 A，方向流出。"},
+      {type:"fill", q:"如图节点，I₁=7A、I₂=4A 流入，I₃=3A 流出，则 I₄（流出）= ____ A。", fig:"node", answers:["8","8A"], answerText:"8 A",
+       explanation:"流入 = 流出：7 + 4 = 3 + I₄，得 I₄ = 8 A。"},
+      {type:"solve", q:"写出任一节点 KCL 的一般表达式，并说明它的物理依据。", answerText:"Σi=0（或 Σi入=Σi出）；电荷守恒",
+       explanation:"解：对任一节点，Σi = 0（流入取正、流出取负），等价于流入之和等于流出之和。\n其物理依据是电荷守恒：电荷不能在节点处凭空产生或消失。"},
+      {type:"fill", q:"串联电路中，流过各元件的电流 ____。", answers:["相等","相同"], answerText:"相等",
+       explanation:"串联只有一条路径，各处电流相等。"},
+      {type:"solve", q:"某节点三支路电流数据为：I₁=4A 流入、I₂=1A 流出、I₃=2A 流出，问这组数据是否满足 KCL？", answerText:"不满足",
+       explanation:"解：流入 4A，流出 1+2 = 3A，两者不等（4 ≠ 3），所以不满足 KCL。"},
+      {type:"solve", q:"说明 KCL 对“广义节点”（闭合面）是否也成立。", answerText:"成立",
+       explanation:"解：成立。KCL 对任意闭合面也成立——流入该闭合面的电流之和等于流出的电流之和。"},
+      {type:"solve", q:"如图节点，I₁=6A 流入，I₃=3A 流出，求 I₂ + I₄ 的总和及方向。", fig:"node", answerText:"3 A，流出",
+       explanation:"解：由 KCL，I₂ + I₄ = I₁ − I₃ = 6 − 3 = 3 A，方向为流出（负值则反向）。"}
     ]
   },
   {
-    id:5, title:"基尔霍夫电压定律 KVL", sub:"回路电压",
+    id:4, title:"第1章·基尔霍夫电压定律 KVL", sub:"回路电压",
     figs:{
       loop:"<svg viewBox='0 0 300 180' xmlns='http://www.w3.org/2000/svg'><line x1='50' y1='50' x2='50' y2='80' stroke='#333' stroke-width='2'/><circle cx='50' cy='95' r='15' fill='#fff' stroke='#333' stroke-width='2'/><line x1='50' y1='110' x2='50' y2='140' stroke='#333' stroke-width='2'/><text x='50' y='90' text-anchor='middle' font-size='12' fill='#333'>+</text><text x='50' y='104' text-anchor='middle' font-size='12' fill='#333'>−</text><text x='18' y='99' text-anchor='middle' font-size='13' fill='#333'>Us</text><line x1='50' y1='50' x2='95' y2='50' stroke='#333' stroke-width='2'/><rect x='95' y='38' width='60' height='24' fill='#fff' stroke='#333' stroke-width='2'/><line x1='155' y1='50' x2='250' y2='50' stroke='#333' stroke-width='2'/><text x='125' y='32' text-anchor='middle' font-size='13' fill='#333'>R1</text><line x1='250' y1='50' x2='250' y2='82' stroke='#333' stroke-width='2'/><rect x='238' y='82' width='24' height='44' fill='#fff' stroke='#333' stroke-width='2'/><line x1='250' y1='126' x2='250' y2='140' stroke='#333' stroke-width='2'/><text x='272' y='106' font-size='13' fill='#333'>R2</text><line x1='50' y1='140' x2='250' y2='140' stroke='#333' stroke-width='2'/><path d='M143 134 L152 140 L143 146 Z' fill='#333'/><text x='128' y='130' text-anchor='middle' font-size='13' fill='#333'>I</text></svg>"
     },
     questions:[
-      {type:"choice", q:"基尔霍夫电压定律（KVL）的物理本质是？", options:["电荷守恒","能量守恒（电势）","质量守恒","动量守恒"], answer:1,
-       explanation:"KVL 是能量守恒的体现：单位电荷沿闭合回路绕一圈，电势升高与降低的总和为零。"},
-      {type:"fill", q:"KVL：沿任一闭合回路，电压的代数和等于 ____。", answers:["0","零"], answerText:"0",
-       explanation:"KVL：沿任一闭合回路绕行一周，各元件电压的代数和等于零。"},
-      {type:"fill", q:"如左图回路，Us=12V，R1 分压 5V，则 R2 分压 ____ V。", fig:"loop", answers:["7","7V"], answerText:"7 V",
-       explanation:"由 KVL：Us = U₁ + U₂，即 12 = 5 + U₂，得 U₂ = 7 V。"},
-      {type:"fill", q:"串联电路的总电压等于各电阻电压之 ____。", answers:["和"], answerText:"和",
-       explanation:"串联电路总电压等于各电阻电压之和，这正是 KVL 的应用。"},
-      {type:"solve", q:"如左图回路，Us=9V，R1 分压 4V，求 R2 的分压。", fig:"loop", answerText:"5 V",
-       explanation:"解：9 − 4 = 5 V。串联回路中，各电阻电压之和等于电源电压。"},
-      {type:"solve", q:"如左图回路，Us=24V，R1=8Ω、R2=4Ω，求电流 I 和各电阻电压，并验证 KVL。", fig:"loop", answerText:"I=2A，16V、8V",
-       explanation:"解：\n① 总电流 I = 24/(8+4) = 2 A。\n② U₁ = 2×8 = 16V，U₂ = 2×4 = 8V。\n③ 验证 KVL：16 + 8 = 24V，等于 Us，成立。"},
-      {type:"solve", q:"如左图回路，Us=15V，R1 降压 9V，求 R2 的降压。", fig:"loop", answerText:"6 V",
-       explanation:"解：15 − 9 = 6 V。升压总量 = 降压总量。"},
-      {type:"solve", q:"如左图回路，Us=12V，R1=4Ω、R2=8Ω，求各电阻电压，验证 KVL。", fig:"loop", answerText:"4V 和 8V",
-       explanation:"解：\n① 电流 I = 12/(4+8) = 1 A。\n② U₁ = 1×4 = 4V，U₂ = 1×8 = 8V。\n③ 4 + 8 = 12V，等于电源电压，KVL 成立。"}
+      {type:"solve", q:"如图单回路，Us=15V，R1 两端降压 9V，求 R2 两端的电压。", fig:"loop", answerText:"6 V",
+       explanation:"解：由 KVL，Us = U₁ + U₂，即 15 = 9 + U₂，得 U₂ = 6 V。"},
+      {type:"solve", q:"某闭合回路中有 4 个元件，电压（按绕行方向）依次为 U₁=5V、U₂=−3V、U₃=12V，求 U₄。", answerText:"−14 V",
+       explanation:"解：KVL：U₁+U₂+U₃+U₄ = 0。\n5 + (−3) + 12 + U₄ = 0，得 U₄ = −14 V（负号表示实际方向与绕行方向相反）。"},
+      {type:"fill", q:"沿任一闭合回路绕行一周，各元件电压的代数和等于 ____。", answers:["0","零"], answerText:"0",
+       explanation:"KVL：沿闭合回路，电压降的代数和为零（升压 = 降压）。"},
+      {type:"solve", q:"如图，Us=24V、R1=8Ω、R2=4Ω 串联，求电流 I 和各电阻电压，并验证 KVL。", fig:"loop", answerText:"I=2A；U1=16V、U2=8V",
+       explanation:"解：\nI = 24/(8+4) = 2 A。\nU₁ = 2×8 = 16 V，U₂ = 2×4 = 8 V。\n验证：16 + 8 = 24 V，等于 Us，KVL 成立。"},
+      {type:"solve", q:"一个回路含两个电压源（6V、12V，方向相反）和一个 6Ω 电阻，求回路电流的大小和方向。", answerText:"1 A，沿大电压源方向",
+       explanation:"解：两电源反向，等效电压 12−6 = 6V，方向同 12V 源。\nI = 6/6 = 1 A，方向与 12V 电源一致。"},
+      {type:"fill", q:"并联电路中，各支路两端的电压 ____。", answers:["相等","相同"], answerText:"相等",
+       explanation:"并联各支路接在同一对节点之间，电压相同。"},
+      {type:"solve", q:"用 KVL 求：回路中电源 Us 未知，已知 R1 降压 4V、R2 降压 5V，求 Us。", answerText:"9 V",
+       explanation:"解：Us = U₁ + U₂ = 4 + 5 = 9 V（电源电压等于各电阻压降之和）。"},
+      {type:"solve", q:"说明 KVL 的物理本质。", answerText:"能量守恒（电势）",
+       explanation:"解：KVL 是能量守恒的体现——单位正电荷沿闭合回路绕一圈，电势能变化之和为零，即电势升高等于电势降低。"}
     ]
   }
 );
@@ -335,123 +312,102 @@ window.DAYS.push(
 window.DAYS = window.DAYS || [];
 window.DAYS.push(
   {
-    id:6, title:"电阻串联", sub:"等效电阻",
+    id:5, title:"第2章·串并联等效电阻", sub:"求等效电阻 Rab",
     figs:{
-      series:"<svg viewBox='0 0 300 120' xmlns='http://www.w3.org/2000/svg'><line x1='50' y1='40' x2='50' y2='55' stroke='#333' stroke-width='2'/><circle cx='50' cy='70' r='15' fill='#fff' stroke='#333' stroke-width='2'/><line x1='50' y1='85' x2='50' y2='100' stroke='#333' stroke-width='2'/><text x='50' y='65' text-anchor='middle' font-size='12' fill='#333'>+</text><text x='50' y='79' text-anchor='middle' font-size='12' fill='#333'>−</text><text x='18' y='74' text-anchor='middle' font-size='13' fill='#333'>Us</text><line x1='50' y1='40' x2='80' y2='40' stroke='#333' stroke-width='2'/><rect x='80' y='28' width='50' height='24' fill='#fff' stroke='#333' stroke-width='2'/><line x1='130' y1='40' x2='165' y2='40' stroke='#333' stroke-width='2'/><rect x='165' y='28' width='50' height='24' fill='#fff' stroke='#333' stroke-width='2'/><line x1='215' y1='40' x2='250' y2='40' stroke='#333' stroke-width='2'/><text x='105' y='22' text-anchor='middle' font-size='13' fill='#333'>R1</text><text x='190' y='22' text-anchor='middle' font-size='13' fill='#333'>R2</text><line x1='250' y1='40' x2='250' y2='100' stroke='#333' stroke-width='2'/><line x1='50' y1='100' x2='250' y2='100' stroke='#333' stroke-width='2'/><path d='M128 94 L137 100 L128 106 Z' fill='#333'/><text x='112' y='90' text-anchor='middle' font-size='13' fill='#333'>I</text></svg>"
+      series:"<svg viewBox='0 0 300 120' xmlns='http://www.w3.org/2000/svg'><line x1='50' y1='40' x2='50' y2='55' stroke='#333' stroke-width='2'/><circle cx='50' cy='70' r='15' fill='#fff' stroke='#333' stroke-width='2'/><line x1='50' y1='85' x2='50' y2='100' stroke='#333' stroke-width='2'/><text x='50' y='65' text-anchor='middle' font-size='12' fill='#333'>+</text><text x='50' y='79' text-anchor='middle' font-size='12' fill='#333'>−</text><text x='18' y='74' text-anchor='middle' font-size='13' fill='#333'>Us</text><line x1='50' y1='40' x2='80' y2='40' stroke='#333' stroke-width='2'/><rect x='80' y='28' width='50' height='24' fill='#fff' stroke='#333' stroke-width='2'/><line x1='130' y1='40' x2='165' y2='40' stroke='#333' stroke-width='2'/><rect x='165' y='28' width='50' height='24' fill='#fff' stroke='#333' stroke-width='2'/><line x1='215' y1='40' x2='250' y2='40' stroke='#333' stroke-width='2'/><text x='105' y='22' text-anchor='middle' font-size='13' fill='#333'>R1</text><text x='190' y='22' text-anchor='middle' font-size='13' fill='#333'>R2</text><line x1='250' y1='40' x2='250' y2='100' stroke='#333' stroke-width='2'/><line x1='50' y1='100' x2='250' y2='100' stroke='#333' stroke-width='2'/><path d='M128 94 L137 100 L128 106 Z' fill='#333'/><text x='112' y='90' text-anchor='middle' font-size='13' fill='#333'>I</text></svg>",
+      parallel:"<svg viewBox='0 0 300 140' xmlns='http://www.w3.org/2000/svg'><line x1='40' y1='35' x2='40' y2='55' stroke='#333' stroke-width='2'/><circle cx='40' cy='70' r='15' fill='#fff' stroke='#333' stroke-width='2'/><line x1='40' y1='85' x2='40' y2='105' stroke='#333' stroke-width='2'/><text x='40' y='65' text-anchor='middle' font-size='12' fill='#333'>+</text><text x='40' y='79' text-anchor='middle' font-size='12' fill='#333'>−</text><text x='12' y='74' text-anchor='middle' font-size='13' fill='#333'>Us</text><line x1='40' y1='35' x2='110' y2='35' stroke='#333' stroke-width='2'/><rect x='110' y='23' width='50' height='24' fill='#fff' stroke='#333' stroke-width='2'/><line x1='160' y1='35' x2='250' y2='35' stroke='#333' stroke-width='2'/><text x='135' y='17' text-anchor='middle' font-size='13' fill='#333'>R1</text><line x1='40' y1='105' x2='110' y2='105' stroke='#333' stroke-width='2'/><rect x='110' y='93' width='50' height='24' fill='#fff' stroke='#333' stroke-width='2'/><line x1='160' y1='105' x2='250' y2='105' stroke='#333' stroke-width='2'/><text x='135' y='132' text-anchor='middle' font-size='13' fill='#333'>R2</text><line x1='250' y1='35' x2='250' y2='105' stroke='#333' stroke-width='2'/><circle cx='250' cy='35' r='3' fill='#333'/><circle cx='250' cy='105' r='3' fill='#333'/></svg>",
+      mix:"<svg viewBox='0 0 320 160' xmlns='http://www.w3.org/2000/svg'><line x1='45' y1='30' x2='45' y2='65' stroke='#333' stroke-width='2'/><circle cx='45' cy='80' r='15' fill='#fff' stroke='#333' stroke-width='2'/><line x1='45' y1='95' x2='45' y2='130' stroke='#333' stroke-width='2'/><text x='45' y='75' text-anchor='middle' font-size='12' fill='#333'>+</text><text x='45' y='89' text-anchor='middle' font-size='12' fill='#333'>−</text><text x='14' y='84' text-anchor='middle' font-size='13' fill='#333'>Us</text><line x1='45' y1='30' x2='80' y2='30' stroke='#333' stroke-width='2'/><rect x='80' y='18' width='46' height='24' fill='#fff' stroke='#333' stroke-width='2'/><line x1='126' y1='30' x2='160' y2='30' stroke='#333' stroke-width='2'/><text x='103' y='12' text-anchor='middle' font-size='13' fill='#333'>R1</text><line x1='160' y1='30' x2='215' y2='30' stroke='#333' stroke-width='2'/><line x1='160' y1='30' x2='160' y2='62' stroke='#333' stroke-width='2'/><rect x='148' y='62' width='24' height='40' fill='#fff' stroke='#333' stroke-width='2'/><line x1='160' y1='102' x2='160' y2='130' stroke='#333' stroke-width='2'/><text x='126' y='84' text-anchor='middle' font-size='13' fill='#333'>R2</text><line x1='215' y1='30' x2='215' y2='62' stroke='#333' stroke-width='2'/><rect x='203' y='62' width='24' height='40' fill='#fff' stroke='#333' stroke-width='2'/><line x1='215' y1='102' x2='215' y2='130' stroke='#333' stroke-width='2'/><text x='247' y='84' text-anchor='middle' font-size='13' fill='#333'>R3</text><line x1='160' y1='130' x2='215' y2='130' stroke='#333' stroke-width='2'/><line x1='160' y1='130' x2='45' y2='130' stroke='#333' stroke-width='2'/></svg>"
     },
     questions:[
-      {type:"choice", q:"串联电阻的总阻值比其中任何一个电阻都？", options:["大","小","相等","不一定"], answer:0,
-       explanation:"串联总电阻等于各电阻之和，一定比任何一个都大。"},
-      {type:"fill", q:"如图，R1=4Ω、R2=8Ω 串联，总电阻是 ____ Ω。", fig:"series", answers:["12","12Ω"], answerText:"12 Ω",
-       explanation:"串联电阻直接相加：R = 4 + 8 = 12 Ω。"},
-      {type:"fill", q:"10Ω、20Ω、30Ω 三个电阻串联，总电阻是 ____ Ω。", answers:["60","60Ω"], answerText:"60 Ω",
-       explanation:"R = 10 + 20 + 30 = 60 Ω。"},
-      {type:"fill", q:"串联电路中，流过各电阻的电流 ____。", answers:["相等","相同"], answerText:"相等",
-       explanation:"串联只有一条电流路径，所以流过每个电阻的电流都相等。"},
-      {type:"solve", q:"如图，R1=4Ω、R2=8Ω 串联接 Us=12V，求电路总电流。", fig:"series", answerText:"1 A",
-       explanation:"解：总电阻 R = 4 + 8 = 12Ω，总电流 I = V/R = 12/12 = 1 A。"},
-      {type:"solve", q:"如图，R1=4Ω、R2=8Ω 串联接 Us=12V，求每个电阻两端的电压。", fig:"series", answerText:"4 V 和 8 V",
-       explanation:"解：\n总电流 I = 12/(4+8) = 1 A。\nU₁ = 1×4 = 4V，U₂ = 1×8 = 8V。\n（或用分压公式：U₁ = 12×4/12 = 4V。）"},
-      {type:"solve", q:"如图，R1=2Ω、R2=3Ω 串联接 Us=10V，求总电流和 R2 两端的电压。", fig:"series", answerText:"2 A，6 V",
-       explanation:"解：\n总电阻 R = 2+3 = 5Ω，总电流 I = 10/5 = 2 A。\nU₂ = I·R2 = 2×3 = 6 V。"},
-      {type:"solve", q:"一个 10Ω 电阻与另一个未知电阻串联，接 24V 电源时电流为 1.2A，求未知电阻的阻值。", answerText:"10 Ω",
-       explanation:"解：\n总电阻 R = V/I = 24/1.2 = 20 Ω。\n未知电阻 = 20 − 10 = 10 Ω。"}
-    ]
-  },
-  {
-    id:7, title:"电阻并联", sub:"等效电阻",
-    figs:{
-      parallel:"<svg viewBox='0 0 300 140' xmlns='http://www.w3.org/2000/svg'><line x1='40' y1='35' x2='40' y2='55' stroke='#333' stroke-width='2'/><circle cx='40' cy='70' r='15' fill='#fff' stroke='#333' stroke-width='2'/><line x1='40' y1='85' x2='40' y2='105' stroke='#333' stroke-width='2'/><text x='40' y='65' text-anchor='middle' font-size='12' fill='#333'>+</text><text x='40' y='79' text-anchor='middle' font-size='12' fill='#333'>−</text><text x='12' y='74' text-anchor='middle' font-size='13' fill='#333'>Us</text><line x1='40' y1='35' x2='110' y2='35' stroke='#333' stroke-width='2'/><rect x='110' y='23' width='50' height='24' fill='#fff' stroke='#333' stroke-width='2'/><line x1='160' y1='35' x2='250' y2='35' stroke='#333' stroke-width='2'/><text x='135' y='17' text-anchor='middle' font-size='13' fill='#333'>R1</text><line x1='40' y1='105' x2='110' y2='105' stroke='#333' stroke-width='2'/><rect x='110' y='93' width='50' height='24' fill='#fff' stroke='#333' stroke-width='2'/><line x1='160' y1='105' x2='250' y2='105' stroke='#333' stroke-width='2'/><text x='135' y='132' text-anchor='middle' font-size='13' fill='#333'>R2</text><line x1='250' y1='35' x2='250' y2='105' stroke='#333' stroke-width='2'/><circle cx='250' cy='35' r='3' fill='#333'/><circle cx='250' cy='105' r='3' fill='#333'/></svg>"
-    },
-    questions:[
-      {type:"choice", q:"并联电阻的总阻值比其中任何一个电阻都？", options:["大","小","相等","不一定"], answer:1,
-       explanation:"并联总电阻比任何一个都小，因为电流多了通路。"},
-      {type:"fill", q:"如图，R1=6Ω、R2=3Ω 并联，总电阻是 ____ Ω。", fig:"parallel", answers:["2","2Ω"], answerText:"2 Ω",
-       explanation:"两电阻并联公式：R = R₁·R₂/(R₁+R₂) = 6×3/(6+3) = 18/9 = 2 Ω。"},
-      {type:"fill", q:"如图，R1=R2=10Ω 并联，总电阻是 ____ Ω。", fig:"parallel", answers:["5","5Ω"], answerText:"5 Ω",
-       explanation:"R = 10×10/(10+10) = 5 Ω。两个相同电阻并联，阻值减半。"},
-      {type:"fill", q:"并联电路中，各支路两端的电压 ____。", answers:["相等","相同"], answerText:"相等",
-       explanation:"并联各支路接在同一对节点之间，所以电压都相等。"},
-      {type:"solve", q:"如图，R1=12Ω、R2=6Ω 并联，求总电阻。", fig:"parallel", answerText:"4 Ω",
-       explanation:"解：R = 12×6/(12+6) = 72/18 = 4 Ω。"},
-      {type:"solve", q:"三个 30Ω 电阻并联，求总电阻。", answerText:"10 Ω",
-       explanation:"解：三个相同电阻并联：R = 30/3 = 10 Ω。"},
-      {type:"solve", q:"如图，R1=12Ω、R2=6Ω 并联接 Us=12V，求总电流。", fig:"parallel", answerText:"3 A",
-       explanation:"解：\n总电阻 R = 12×6/(12+6) = 4 Ω。\n总电流 I = V/R = 12/4 = 3 A。"},
-      {type:"solve", q:"如图，R1=4Ω、R2=12Ω 并联，求总电阻。", fig:"parallel", answerText:"3 Ω",
-       explanation:"解：R = 4×12/(4+12) = 48/16 = 3 Ω。"}
-    ]
-  },
-  {
-    id:8, title:"串并联综合", sub:"等效电阻计算",
-    figs:{
-      mix:"<svg viewBox='0 0 320 160' xmlns='http://www.w3.org/2000/svg'><line x1='45' y1='30' x2='45' y2='65' stroke='#333' stroke-width='2'/><circle cx='45' cy='80' r='15' fill='#fff' stroke='#333' stroke-width='2'/><line x1='45' y1='95' x2='45' y2='130' stroke='#333' stroke-width='2'/><text x='45' y='75' text-anchor='middle' font-size='12' fill='#333'>+</text><text x='45' y='89' text-anchor='middle' font-size='12' fill='#333'>−</text><text x='14' y='84' text-anchor='middle' font-size='13' fill='#333'>Us</text><line x1='45' y1='30' x2='80' y2='30' stroke='#333' stroke-width='2'/><rect x='80' y='18' width='46' height='24' fill='#fff' stroke='#333' stroke-width='2'/><line x1='126' y1='30' x2='160' y2='30' stroke='#333' stroke-width='2'/><text x='103' y='12' text-anchor='middle' font-size='13' fill='#333'>R1</text><line x1='160' y1='30' x2='215' y2='30' stroke='#333' stroke-width='2'/><line x1='160' y1='30' x2='160' y2='62' stroke='#333' stroke-width='2'/><rect x='148' y='62' width='24' height='40' fill='#fff' stroke='#333' stroke-width='2'/><line x1='160' y1='102' x2='160' y2='130' stroke='#333' stroke-width='2'/><text x='126' y='84' text-anchor='middle' font-size='13' fill='#333'>R2</text><line x1='215' y1='30' x2='215' y2='62' stroke='#333' stroke-width='2'/><rect x='203' y='62' width='24' height='40' fill='#fff' stroke='#333' stroke-width='2'/><line x1='215' y1='102' x2='215' y2='130' stroke='#333' stroke-width='2'/><text x='247' y='84' text-anchor='middle' font-size='13' fill='#333'>R3</text><line x1='160' y1='130' x2='215' y2='130' stroke='#333' stroke-width='2'/><line x1='160' y1='130' x2='45' y2='130' stroke='#333' stroke-width='2'/><path d='M110 124 L119 130 L110 136 Z' fill='#333'/><text x='94' y='120' text-anchor='middle' font-size='13' fill='#333'>I</text></svg>"
-    },
-    questions:[
-      {type:"choice", q:"计算等效电阻时，串联部分应该？", options:["直接相加","取倒数","相乘","平方后相加"], answer:0,
-       explanation:"串联电阻直接相加；并联才用“取倒数相加再取倒数”的方法。"},
-      {type:"fill", q:"如图（R1 串 R2∥R3），R1=3Ω、R2=R3=6Ω，总电阻是 ____ Ω。", fig:"mix", answers:["6","6Ω"], answerText:"6 Ω",
-       explanation:"先算并联：R2∥R3 = 6×6/(6+6) = 3 Ω；再串 R1：3 + 3 = 6 Ω。"},
-      {type:"fill", q:"10Ω 与 10Ω 并联，再与 5Ω 串联，总电阻是 ____ Ω。", answers:["10","10Ω"], answerText:"10 Ω",
-       explanation:"并联：10∥10 = 5 Ω；串联：5 + 5 = 10 Ω。"},
-      {type:"fill", q:"5Ω 与 20Ω 电阻并联，总电阻是 ____ Ω。", answers:["4","4Ω"], answerText:"4 Ω",
-       explanation:"R = 5×20/(5+20) = 100/25 = 4 Ω。"},
+      {type:"solve", q:"求等效电阻 Rab：3Ω 与 6Ω 串联后，再与 18Ω 并联。", answerText:"6 Ω",
+       explanation:"解：先串 3+6 = 9 Ω；再并 9∥18 = 9×18/27 = 6 Ω。"},
+      {type:"solve", q:"如图（R1 串 R2∥R3），R1=6Ω、R2=R3=12Ω，求总电阻。", fig:"mix", answerText:"12 Ω",
+       explanation:"解：R2∥R3 = 12∥12 = 6 Ω；再串 R1：6 + 6 = 12 Ω。"},
+      {type:"fill", q:"4Ω、6Ω、8Ω 三个电阻串联，总电阻是 ____ Ω。", answers:["18","18Ω"], answerText:"18 Ω",
+       explanation:"串联直接相加：4+6+8 = 18 Ω。"},
+      {type:"solve", q:"如图，R1=12Ω、R2=4Ω 并联，求总电阻。", fig:"parallel", answerText:"3 Ω",
+       explanation:"解：R = 12×4/(12+4) = 48/16 = 3 Ω。"},
+      {type:"fill", q:"三个 30Ω 电阻并联，总电阻是 ____ Ω。", answers:["10","10Ω"], answerText:"10 Ω",
+       explanation:"三个相同电阻并联：R = 30/3 = 10 Ω。"},
+      {type:"solve", q:"求梯形网络的等效电阻 Rab：5Ω 串联（10Ω∥10Ω）再串联 5Ω。", answerText:"15 Ω",
+       explanation:"解：10∥10 = 5 Ω；总 = 5 + 5 + 5 = 15 Ω。"},
+      {type:"solve", q:"8Ω 与 8Ω 串联得 16Ω，再与 16Ω 并联，求总电阻。", answerText:"8 Ω",
+       explanation:"解：先串 8+8 = 16 Ω；再并 16∥16 = 8 Ω。"},
       {type:"solve", q:"如图，R1=4Ω、R2=R3=8Ω（R1 串 R2∥R3），求总电阻。", fig:"mix", answerText:"8 Ω",
-       explanation:"解：\nR2∥R3 = 8×8/(8+8) = 4 Ω。\n总电阻 = R1 + 4 = 4 + 4 = 8 Ω。"},
-      {type:"solve", q:"如图，R1=6Ω、R2=R3=12Ω（R1 串 R2∥R3），求总电阻。", fig:"mix", answerText:"12 Ω",
-       explanation:"解：\nR2∥R3 = 12×12/(12+12) = 6 Ω。\n总电阻 = 6 + 6 = 12 Ω。"},
-      {type:"solve", q:"两个 12Ω 电阻并联，再与 6Ω 串联，求总电阻。", answerText:"12 Ω",
-       explanation:"解：并联：12∥12 = 6 Ω；串联：6 + 6 = 12 Ω。"},
-      {type:"solve", q:"三个 3Ω 电阻并联，再与 5Ω 串联，求总电阻。", answerText:"6 Ω",
-       explanation:"解：\n三个 3Ω 并联：3/3 = 1 Ω。\n串联：1 + 5 = 6 Ω。"}
+       explanation:"解：R2∥R3 = 8∥8 = 4 Ω；总 = 4 + 4 = 8 Ω。"}
     ]
   },
   {
-    id:9, title:"分压公式", sub:"串联电路的电压分配",
+    id:6, title:"第2章·分压与分流", sub:"串联分压、并联分流",
     figs:{
-      series:"<svg viewBox='0 0 300 120' xmlns='http://www.w3.org/2000/svg'><line x1='50' y1='40' x2='50' y2='55' stroke='#333' stroke-width='2'/><circle cx='50' cy='70' r='15' fill='#fff' stroke='#333' stroke-width='2'/><line x1='50' y1='85' x2='50' y2='100' stroke='#333' stroke-width='2'/><text x='50' y='65' text-anchor='middle' font-size='12' fill='#333'>+</text><text x='50' y='79' text-anchor='middle' font-size='12' fill='#333'>−</text><text x='18' y='74' text-anchor='middle' font-size='13' fill='#333'>Us</text><line x1='50' y1='40' x2='80' y2='40' stroke='#333' stroke-width='2'/><rect x='80' y='28' width='50' height='24' fill='#fff' stroke='#333' stroke-width='2'/><line x1='130' y1='40' x2='165' y2='40' stroke='#333' stroke-width='2'/><rect x='165' y='28' width='50' height='24' fill='#fff' stroke='#333' stroke-width='2'/><line x1='215' y1='40' x2='250' y2='40' stroke='#333' stroke-width='2'/><text x='105' y='22' text-anchor='middle' font-size='13' fill='#333'>R1</text><text x='190' y='22' text-anchor='middle' font-size='13' fill='#333'>R2</text><line x1='250' y1='40' x2='250' y2='100' stroke='#333' stroke-width='2'/><line x1='50' y1='100' x2='250' y2='100' stroke='#333' stroke-width='2'/><path d='M128 94 L137 100 L128 106 Z' fill='#333'/><text x='112' y='90' text-anchor='middle' font-size='13' fill='#333'>I</text></svg>"
-    },
-    questions:[
-      {type:"choice", q:"分压公式用于求解？", options:["串联电路中某个电阻的电压","并联电路的电流","电路的功率","电阻的阻值"], answer:0,
-       explanation:"分压公式用来计算串联电路中某一电阻上分到的电压。"},
-      {type:"fill", q:"如图，R1=4Ω、R2=6Ω 串联接 Us=20V，R1 两端的电压是 ____ V。", fig:"series", answers:["8","8V"], answerText:"8 V",
-       explanation:"U₁ = Us × R₁/(R₁+R₂) = 20 × 4/(4+6) = 8 V。"},
-      {type:"fill", q:"如图，R1=3Ω、R2=9Ω 串联接 Us=24V，R2 两端的电压是 ____ V。", fig:"series", answers:["18","18V"], answerText:"18 V",
-       explanation:"U = 24 × 9/(3+9) = 24 × 9/12 = 18 V。"},
-      {type:"fill", q:"串联分压中，电阻越大分得的电压越 ____。", answers:["大","越大"], answerText:"大",
-       explanation:"串联电路中电流相同，V = I·R，所以电阻越大，电压越大。"},
-      {type:"solve", q:"如图，R1=2Ω、R2=8Ω 串联接 Us=30V，求 R2 两端的电压。", fig:"series", answerText:"24 V",
-       explanation:"解：U₂ = 30 × 8/(2+8) = 30 × 8/10 = 24 V。"},
-      {type:"solve", q:"两个相同电阻 5Ω 串联接 20V，求每个电阻的电压。", answerText:"10 V",
-       explanation:"解：两个电阻相同，电压平分：20/2 = 10 V。"},
-      {type:"solve", q:"如图，R1=100Ω、R2=300Ω 串联接 Us=20V，求 R1 两端的电压。", fig:"series", answerText:"5 V",
-       explanation:"解：U₁ = 20 × 100/(100+300) = 20 × 100/400 = 5 V。"},
-      {type:"solve", q:"如图，R1=10Ω、R2=30Ω 串联接 Us=40V，求两个电阻各自的电压。", fig:"series", answerText:"10 V 和 30 V",
-       explanation:"解：\nU₁ = 40 × 10/(10+30) = 10 V。\nU₂ = 40 × 30/(10+30) = 30 V。\n验证：10 + 30 = 40V，等于电源电压。"}
-    ]
-  },
-  {
-    id:10, title:"分流公式", sub:"并联电路的电流分配",
-    figs:{
+      series:"<svg viewBox='0 0 300 120' xmlns='http://www.w3.org/2000/svg'><line x1='50' y1='40' x2='50' y2='55' stroke='#333' stroke-width='2'/><circle cx='50' cy='70' r='15' fill='#fff' stroke='#333' stroke-width='2'/><line x1='50' y1='85' x2='50' y2='100' stroke='#333' stroke-width='2'/><text x='50' y='65' text-anchor='middle' font-size='12' fill='#333'>+</text><text x='50' y='79' text-anchor='middle' font-size='12' fill='#333'>−</text><text x='18' y='74' text-anchor='middle' font-size='13' fill='#333'>Us</text><line x1='50' y1='40' x2='80' y2='40' stroke='#333' stroke-width='2'/><rect x='80' y='28' width='50' height='24' fill='#fff' stroke='#333' stroke-width='2'/><line x1='130' y1='40' x2='165' y2='40' stroke='#333' stroke-width='2'/><rect x='165' y='28' width='50' height='24' fill='#fff' stroke='#333' stroke-width='2'/><line x1='215' y1='40' x2='250' y2='40' stroke='#333' stroke-width='2'/><text x='105' y='22' text-anchor='middle' font-size='13' fill='#333'>R1</text><text x='190' y='22' text-anchor='middle' font-size='13' fill='#333'>R2</text><line x1='250' y1='40' x2='250' y2='100' stroke='#333' stroke-width='2'/><line x1='50' y1='100' x2='250' y2='100' stroke='#333' stroke-width='2'/><path d='M128 94 L137 100 L128 106 Z' fill='#333'/><text x='112' y='90' text-anchor='middle' font-size='13' fill='#333'>I</text></svg>",
       curdiv:"<svg viewBox='0 0 300 140' xmlns='http://www.w3.org/2000/svg'><line x1='40' y1='35' x2='40' y2='55' stroke='#333' stroke-width='2'/><circle cx='40' cy='70' r='15' fill='#fff' stroke='#333' stroke-width='2'/><line x1='40' y1='85' x2='40' y2='105' stroke='#333' stroke-width='2'/><line x1='31' y1='70' x2='49' y2='70' stroke='#333' stroke-width='2'/><path d='M45 63 L52 70 L45 77 Z' fill='#333'/><text x='10' y='74' text-anchor='middle' font-size='13' fill='#333'>Is</text><line x1='40' y1='35' x2='110' y2='35' stroke='#333' stroke-width='2'/><rect x='110' y='23' width='50' height='24' fill='#fff' stroke='#333' stroke-width='2'/><line x1='160' y1='35' x2='250' y2='35' stroke='#333' stroke-width='2'/><text x='135' y='17' text-anchor='middle' font-size='13' fill='#333'>R1</text><path d='M120 41 L128 35 L136 41 Z' fill='#333'/><text x='100' y='44' text-anchor='middle' font-size='13' fill='#333'>I₁</text><line x1='40' y1='105' x2='110' y2='105' stroke='#333' stroke-width='2'/><rect x='110' y='93' width='50' height='24' fill='#fff' stroke='#333' stroke-width='2'/><line x1='160' y1='105' x2='250' y2='105' stroke='#333' stroke-width='2'/><text x='135' y='132' text-anchor='middle' font-size='13' fill='#333'>R2</text><path d='M120 111 L128 105 L136 111 Z' fill='#333'/><text x='100' y='120' text-anchor='middle' font-size='13' fill='#333'>I₂</text><line x1='250' y1='35' x2='250' y2='105' stroke='#333' stroke-width='2'/><circle cx='250' cy='35' r='3' fill='#333'/><circle cx='250' cy='105' r='3' fill='#333'/></svg>"
     },
     questions:[
-      {type:"choice", q:"分流公式 I₁ = I × R₂/(R₁+R₂) 中，分子是？", options:["另一支路的电阻","本支路的电阻","总电阻","电源电压"], answer:0,
-       explanation:"求 R₁ 支路的电流时，分子是另一支路的电阻 R₂。这点最容易记混，要特别留意。"},
-      {type:"fill", q:"如图，R1=4Ω、R2=6Ω 并联，总电流 Is=5A，流过 R1 的电流 I₁ = ____ A。", fig:"curdiv", answers:["3","3A"], answerText:"3 A",
-       explanation:"I₁ = Is × R₂/(R₁+R₂) = 5 × 6/(4+6) = 3 A。注意分子是“另一条支路”的电阻。"},
-      {type:"fill", q:"如图，R1=4Ω、R2=6Ω 并联，总电流 Is=5A，流过 R2 的电流 I₂ = ____ A。", fig:"curdiv", answers:["2","2A"], answerText:"2 A",
-       explanation:"I₂ = 5 × 4/(4+6) = 2 A。"},
-      {type:"fill", q:"并联分流中，电阻越大的支路电流越 ____。", answers:["小","越小"], answerText:"小",
-       explanation:"并联电压相同，I = V/R，所以电阻越大，电流越小。"},
-      {type:"solve", q:"两个 10Ω 电阻并联，总电流 4A，求每支路的电流。", answerText:"2 A",
-       explanation:"解：两电阻相同，电流平分：4/2 = 2 A。"},
-      {type:"solve", q:"如图，R1=3Ω、R2=6Ω 并联，总电流 Is=9A，求流过 R1 支路的电流 I₁。", fig:"curdiv", answerText:"6 A",
-       explanation:"解：I₁ = 9 × 6/(3+6) = 9 × 6/9 = 6 A。"},
-      {type:"solve", q:"如图，R1=3Ω、R2=6Ω 并联，总电流 Is=9A，求流过 R2 支路的电流 I₂。", fig:"curdiv", answerText:"3 A",
-       explanation:"解：I₂ = 9 × 3/(3+6) = 3 A。"},
-      {type:"solve", q:"如图，R1=6Ω、R2=12Ω 并联，总电流 Is=6A，求各支路的电流。", fig:"curdiv", answerText:"4 A 和 2 A",
-       explanation:"解：\nI₁ = 6 × 12/(6+12) = 4 A。\nI₂ = 6 × 6/(6+12) = 2 A。\n验证：4 + 2 = 6A，等于总电流。"}
+      {type:"solve", q:"如图，R1=3Ω、R2=6Ω 串联接 Us=18V，求 R2 两端的电压。", fig:"series", answerText:"12 V",
+       explanation:"解：分压 U₂ = Us×R2/(R1+R2) = 18×6/(3+6) = 12 V。"},
+      {type:"solve", q:"如图，R1=100Ω、R2=300Ω 串联接 Us=20V，求 R1 两端的电压。", fig:"series", answerText:"5 V",
+       explanation:"解：U₁ = 20×100/(100+300) = 5 V。"},
+      {type:"fill", q:"如图，R1=2Ω、R2=8Ω 串联接 Us=30V，R2 两端的电压是 ____ V。", fig:"series", answers:["24","24V"], answerText:"24 V",
+       explanation:"U₂ = 30×8/(2+8) = 24 V。"},
+      {type:"solve", q:"推导两个电阻串联的分压公式：求 U₂ 的表达式。", answerText:"U₂ = Us·R2/(R1+R2)",
+       explanation:"解：串联电流 I = Us/(R1+R2)，U₂ = I·R2 = Us·R2/(R1+R2)。"},
+      {type:"solve", q:"如图，R1=3Ω、R2=6Ω 并联，总电流 Is=9A，求流过 R1 的电流 I₁。", fig:"curdiv", answerText:"6 A",
+       explanation:"解：I₁ = Is×R2/(R1+R2) = 9×6/(3+6) = 6 A。注意分子是另一支路的电阻。"},
+      {type:"solve", q:"如图，R1=4Ω、R2=6Ω 并联，总电流 Is=5A，求流过 R2 的电流 I₂。", fig:"curdiv", answerText:"2 A",
+       explanation:"解：I₂ = 5×4/(4+6) = 2 A。"},
+      {type:"fill", q:"如图，R1=6Ω、R2=12Ω 并联，总电流 Is=6A，流过 R1 的电流 I₁ = ____ A。", fig:"curdiv", answers:["4","4A"], answerText:"4 A",
+       explanation:"I₁ = 6×12/(6+12) = 4 A。"},
+      {type:"solve", q:"推导两个电阻并联的分流公式：求 I₁ 的表达式，并说明分子是哪个电阻。", answerText:"I₁ = I·R2/(R1+R2)；分子是另一支路 R2",
+       explanation:"解：两支路电压相等，I₁R1 = I₂R2，且 I = I₁+I₂。\n消去 I₂ 得 I₁ = I·R2/(R1+R2)。\n注意：求 R1 支路电流时，分子是另一支路的电阻 R2。"}
+    ]
+  },
+  {
+    id:7, title:"第2章·电源等效变换", sub:"电压源串电阻 ↔ 电流源并电阻",
+    figs:{
+      trans:"<svg viewBox='0 0 340 160' xmlns='http://www.w3.org/2000/svg'><text x='12' y='34' font-size='13' fill='#333'>a</text><text x='12' y='124' font-size='13' fill='#333'>b</text><circle cx='30' cy='40' r='4' fill='#fff' stroke='#333' stroke-width='2'/><circle cx='30' cy='120' r='4' fill='#fff' stroke='#333' stroke-width='2'/><line x1='30' y1='40' x2='70' y2='40' stroke='#333' stroke-width='2'/><rect x='70' y='28' width='40' height='24' fill='#fff' stroke='#333' stroke-width='2'/><line x1='110' y1='40' x2='135' y2='40' stroke='#333' stroke-width='2'/><line x1='135' y1='40' x2='135' y2='65' stroke='#333' stroke-width='2'/><circle cx='135' cy='80' r='15' fill='#fff' stroke='#333' stroke-width='2'/><line x1='135' y1='95' x2='135' y2='120' stroke='#333' stroke-width='2'/><line x1='30' y1='120' x2='135' y2='120' stroke='#333' stroke-width='2'/><text x='135' y='75' text-anchor='middle' font-size='12' fill='#333'>+</text><text x='135' y='89' text-anchor='middle' font-size='12' fill='#333'>−</text><text x='90' y='22' text-anchor='middle' font-size='13' fill='#333'>R</text><text x='135' y='18' text-anchor='middle' font-size='13' fill='#333'>Us</text><text x='176' y='84' text-anchor='middle' font-size='18' fill='#333'>=</text><text x='192' y='34' font-size='13' fill='#333'>a</text><text x='192' y='124' font-size='13' fill='#333'>b</text><circle cx='210' cy='40' r='4' fill='#fff' stroke='#333' stroke-width='2'/><circle cx='210' cy='120' r='4' fill='#fff' stroke='#333' stroke-width='2'/><line x1='210' y1='40' x2='255' y2='40' stroke='#333' stroke-width='2'/><line x1='255' y1='40' x2='255' y2='65' stroke='#333' stroke-width='2'/><circle cx='255' cy='80' r='15' fill='#fff' stroke='#333' stroke-width='2'/><line x1='255' y1='95' x2='255' y2='120' stroke='#333' stroke-width='2'/><line x1='255' y1='88' x2='255' y2='72' stroke='#333' stroke-width='2'/><path d='M251 76 L255 70 L259 76 Z' fill='#333'/><text x='255' y='18' text-anchor='middle' font-size='13' fill='#333'>Is</text><line x1='255' y1='40' x2='300' y2='40' stroke='#333' stroke-width='2'/><line x1='300' y1='40' x2='300' y2='68' stroke='#333' stroke-width='2'/><rect x='289' y='68' width='22' height='24' fill='#fff' stroke='#333' stroke-width='2'/><line x1='300' y1='92' x2='300' y2='120' stroke='#333' stroke-width='2'/><line x1='210' y1='120' x2='300' y2='120' stroke='#333' stroke-width='2'/><text x='323' y='82' text-anchor='middle' font-size='13' fill='#333'>R</text></svg>"
+    },
+    questions:[
+      {type:"solve", q:"如图，电压源 Us=12V 与 R=4Ω 串联，等效变换为电流源，求 Is 和电阻。", fig:"trans", answerText:"3A 电流源并 4Ω",
+       explanation:"解：Is = Us/R = 12/4 = 3 A，电阻仍为 4Ω。故等效为 3A 电流源与 4Ω 电阻并联。"},
+      {type:"solve", q:"电流源 6A 与 3Ω 电阻并联，等效为电压源，求 Us 和电阻。", answerText:"18V 串 3Ω",
+       explanation:"解：Us = Is·R = 6×3 = 18 V，电阻仍为 3Ω。"},
+      {type:"fill", q:"如图，Us=20V、R=5Ω，等效电流源 Is = ____ A。", fig:"trans", answers:["4","4A"], answerText:"4 A",
+       explanation:"Is = Us/R = 20/5 = 4 A。"},
+      {type:"solve", q:"电压源 12V 串 6Ω，与电流源 6A 并 6Ω（两者方向一致），对外端并联。用等效变换求总的等效电路。", answerText:"24V 串 3Ω",
+       explanation:"解：\n① 12V 串 6Ω → 2A 并 6Ω。\n② 与 6A 并 6Ω 合并：电流源相加 2+6 = 8A，电阻 6∥6 = 3Ω。\n③ 变回电压源：8A×3Ω = 24V，串 3Ω。"},
+      {type:"solve", q:"两个电压源 8V 串 4Ω 与 12V 串 4Ω（方向一致）并联对外供电，求对外端的戴维南等效。", answerText:"10V 串 2Ω",
+       explanation:"解：\n8V 串 4Ω → 2A 并 4Ω；12V 串 4Ω → 3A 并 4Ω。\n并联：电阻 4∥4 = 2Ω，电流 2+3 = 5A。\n变回电压源：Us = 5×2 = 10V，串 2Ω。"},
+      {type:"fill", q:"电压源 Us 与电阻 R 串联等效为电流源时，Is = ____（用 Us、R 表示）。", answers:["Us/R","Us÷R"], answerText:"Us/R",
+       explanation:"Is = Us/R，这是等效变换的核心公式。"},
+      {type:"solve", q:"电流源 Is 与电阻 R 并联等效为电压源时，Us = ____（用 Is、R 表示），并说明电阻值如何变化。", answerText:"Us = Is·R，电阻 R 不变",
+       explanation:"解：Us = Is·R，电阻值 R 不变（只是串/并联接法改变）。"},
+      {type:"solve", q:"电压源 24V 串 6Ω 接到一个 6Ω 负载，求负载电流（分别用欧姆定律和等效变换两种方法）。", answerText:"2 A",
+       explanation:"解：\n法一：总电阻 6+6 = 12Ω，I = 24/12 = 2 A。\n法二：24V 串 6Ω → 4A 并 6Ω；再并 6Ω 负载 = 4A 并 3Ω，负载分到一半 = 2 A。两种方法结果一致。"}
+    ]
+  },
+  {
+    id:8, title:"第2章·星三角（Y-Δ）变换", sub:"电桥与等效电阻",
+    figs:{
+      delta:"<svg viewBox='0 0 300 180' xmlns='http://www.w3.org/2000/svg'><line x1='55' y1='140' x2='245' y2='140' stroke='#333' stroke-width='2'/><line x1='245' y1='140' x2='150' y2='40' stroke='#333' stroke-width='2'/><line x1='150' y1='40' x2='55' y2='140' stroke='#333' stroke-width='2'/><circle cx='55' cy='140' r='4' fill='#333'/><circle cx='245' cy='140' r='4' fill='#333'/><circle cx='150' cy='40' r='4' fill='#333'/><text x='150' y='134' text-anchor='middle' font-size='14' fill='#333'>R1</text><text x='218' y='88' text-anchor='middle' font-size='14' fill='#333'>R2</text><text x='82' y='88' text-anchor='middle' font-size='14' fill='#333'>R3</text></svg>"
+    },
+    questions:[
+      {type:"fill", q:"三个阻值均为 R 的电阻作三角形（Δ）连接，等效为星形（Y）连接时，每个臂的电阻是 ____。", answers:["R/3","R÷3"], answerText:"R/3",
+       explanation:"对称情况下：R_Y = R_Δ/3。"},
+      {type:"solve", q:"三个 6Ω 电阻作 Δ 连接，求等效 Y 连接时每个臂的电阻。", fig:"delta", answerText:"2 Ω",
+       explanation:"解：R_Y = R_Δ/3 = 6/3 = 2 Ω。"},
+      {type:"solve", q:"三个 6Ω 电阻作 Y 连接，求等效 Δ 连接时每个臂的电阻。", answerText:"18 Ω",
+       explanation:"解：R_Δ = 3·R_Y = 3×6 = 18 Ω。"},
+      {type:"fill", q:"Y 连接等效为 Δ 连接时（三个电阻相等），R_Δ = ____ × R_Y。", answers:["3","三","3倍"], answerText:"3",
+       explanation:"R_Δ = 3·R_Y。"},
+      {type:"solve", q:"如图 Δ 连接，R1=R2=R3=9Ω，求等效 Y 连接每个臂的电阻。", fig:"delta", answerText:"3 Ω",
+       explanation:"解：对称 Δ→Y，每个臂 = 9/3 = 3 Ω。"},
+      {type:"solve", q:"什么情况下需要用 Y-Δ 变换？", answerText:"出现既非纯串联又非纯并联的电阻网络（如电桥）时",
+       explanation:"解：当电阻网络既不是纯串联也不是纯并联（如不平衡电桥）时，需要把其中的 Δ 或 Y 结构等效变换，才能继续用串并联化简。"},
+      {type:"fill", q:"平衡电桥中（满足 R1/R2 = R3/R4），桥臂（中间支路）上的电流等于 ____。", answers:["0","零"], answerText:"0",
+       explanation:"平衡电桥时中间桥臂两端等电位，电流为零，该支路可断开或短接。"},
+      {type:"solve", q:"平衡电桥中 R1=R3=4Ω、R2=R4=8Ω（满足 R1/R2=R3/R4），求从电源两端看进去的等效电阻（桥臂电流为零，可去掉）。", answerText:"6 Ω",
+       explanation:"解：平衡时桥臂电流为零，可去掉。\n上支路 R1+R2 = 4+8 = 12Ω，下支路 R3+R4 = 4+8 = 12Ω。\n两者并联：12∥12 = 6 Ω。"}
     ]
   }
 );
@@ -459,108 +415,182 @@ window.DAYS.push(
 window.DAYS = window.DAYS || [];
 window.DAYS.push(
   {
-    id:11, title:"节点电压法", sub:"以节点电位为未知量",
+    id:9, title:"第3章·支路电流法", sub:"以支路电流为未知量",
     figs:{
-      node:"<svg viewBox='0 0 320 170' xmlns='http://www.w3.org/2000/svg'><line x1='80' y1='40' x2='260' y2='40' stroke='#333' stroke-width='2'/><text x='60' y='44' font-size='13' fill='#333'>A</text><line x1='110' y1='40' x2='110' y2='64' stroke='#333' stroke-width='2'/><circle cx='110' cy='76' r='12' fill='#fff' stroke='#333' stroke-width='2'/><text x='110' y='72' text-anchor='middle' font-size='11' fill='#333'>+</text><text x='110' y='81' text-anchor='middle' font-size='11' fill='#333'>−</text><line x1='110' y1='88' x2='110' y2='102' stroke='#333' stroke-width='2'/><rect x='99' y='102' width='22' height='24' fill='#fff' stroke='#333' stroke-width='2'/><line x1='110' y1='126' x2='110' y2='140' stroke='#333' stroke-width='2'/><text x='88' y='80' text-anchor='middle' font-size='13' fill='#333'>Us1</text><text x='134' y='118' text-anchor='middle' font-size='13' fill='#333'>R1</text><line x1='230' y1='40' x2='230' y2='64' stroke='#333' stroke-width='2'/><rect x='219' y='64' width='22' height='24' fill='#fff' stroke='#333' stroke-width='2'/><line x1='230' y1='88' x2='230' y2='102' stroke='#333' stroke-width='2'/><circle cx='230' cy='114' r='12' fill='#fff' stroke='#333' stroke-width='2'/><text x='230' y='110' text-anchor='middle' font-size='11' fill='#333'>+</text><text x='230' y='119' text-anchor='middle' font-size='11' fill='#333'>−</text><line x1='230' y1='126' x2='230' y2='140' stroke='#333' stroke-width='2'/><text x='253' y='78' text-anchor='middle' font-size='13' fill='#333'>R2</text><text x='256' y='118' text-anchor='middle' font-size='13' fill='#333'>Us2</text><line x1='80' y1='140' x2='260' y2='140' stroke='#333' stroke-width='2'/><line x1='170' y1='140' x2='170' y2='150' stroke='#333' stroke-width='2'/><line x1='160' y1='150' x2='180' y2='150' stroke='#333' stroke-width='2'/><line x1='164' y1='155' x2='176' y2='155' stroke='#333' stroke-width='2'/></svg>"
+      branch:"<svg viewBox='0 0 340 180' xmlns='http://www.w3.org/2000/svg'><line x1='40' y1='40' x2='320' y2='40' stroke='#333' stroke-width='2'/><line x1='40' y1='140' x2='320' y2='140' stroke='#333' stroke-width='2'/><line x1='110' y1='40' x2='110' y2='55' stroke='#333' stroke-width='2'/><rect x='98' y='55' width='24' height='30' fill='#fff' stroke='#333' stroke-width='2'/><line x1='110' y1='85' x2='110' y2='98' stroke='#333' stroke-width='2'/><circle cx='110' cy='113' r='15' fill='#fff' stroke='#333' stroke-width='2'/><line x1='110' y1='128' x2='110' y2='140' stroke='#333' stroke-width='2'/><text x='110' y='108' text-anchor='middle' font-size='12' fill='#333'>+</text><text x='110' y='122' text-anchor='middle' font-size='12' fill='#333'>−</text><text x='78' y='88' text-anchor='middle' font-size='13' fill='#333'>R1</text><text x='142' y='118' text-anchor='middle' font-size='13' fill='#333'>Us1</text><line x1='215' y1='40' x2='215' y2='72' stroke='#333' stroke-width='2'/><rect x='203' y='72' width='24' height='36' fill='#fff' stroke='#333' stroke-width='2'/><line x1='215' y1='108' x2='215' y2='140' stroke='#333' stroke-width='2'/><text x='236' y='94' text-anchor='middle' font-size='13' fill='#333'>R2</text><line x1='305' y1='40' x2='305' y2='55' stroke='#333' stroke-width='2'/><rect x='293' y='55' width='24' height='30' fill='#fff' stroke='#333' stroke-width='2'/><line x1='305' y1='85' x2='305' y2='98' stroke='#333' stroke-width='2'/><circle cx='305' cy='113' r='15' fill='#fff' stroke='#333' stroke-width='2'/><line x1='305' y1='128' x2='305' y2='140' stroke='#333' stroke-width='2'/><text x='305' y='108' text-anchor='middle' font-size='12' fill='#333'>+</text><text x='305' y='122' text-anchor='middle' font-size='12' fill='#333'>−</text><text x='273' y='88' text-anchor='middle' font-size='13' fill='#333'>R3</text><text x='324' y='118' text-anchor='middle' font-size='13' fill='#333'>Us2</text><circle cx='110' cy='40' r='4' fill='#333'/><circle cx='215' cy='40' r='4' fill='#333'/><circle cx='305' cy='40' r='4' fill='#333'/><circle cx='110' cy='140' r='4' fill='#333'/><circle cx='215' cy='140' r='4' fill='#333'/><circle cx='305' cy='140' r='4' fill='#333'/></svg>"
     },
     questions:[
-      {type:"choice", q:"节点电压法求解时，未知量是各节点的？", options:["对参考节点的电位（电压）","支路电流","网孔电流","电阻"], answer:0,
-       explanation:"节点电压法以各独立节点对参考节点的电位为未知量，先求节点电压，再求支路电流。"},
-      {type:"fill", q:"节点电压法中，参考节点的电位通常取 ____ V。", answers:["0","零"], answerText:"0",
-       explanation:"参考节点（常取接地端）的电位规定为 0，其他节点电压都是相对它而言。"},
-      {type:"fill", q:"如图，Us1=8V、R1=4Ω，Us2=4V、R2=4Ω，节点 A 的电压 U = ____ V。", fig:"node", answers:["6","6V"], answerText:"6 V",
-       explanation:"用弥尔曼（两节点）公式：\nU = (Us1/R1 + Us2/R2)/(1/R1 + 1/R2)\n  = (8/4 + 4/4)/(1/4 + 1/4) = (2+1)/0.5 = 6 V。"},
-      {type:"fill", q:"如图，Us1=6V、R1=2Ω，Us2=3V、R2=1Ω，节点 A 的电压 U = ____ V。", fig:"node", answers:["4","4V"], answerText:"4 V",
-       explanation:"U = (6/2 + 3/1)/(1/2 + 1) = (3+3)/1.5 = 4 V。"},
-      {type:"solve", q:"如图，Us1=8V、R1=4Ω，Us2=4V、R2=4Ω，用节点电压法求节点 A 的电压。", fig:"node", answerText:"6 V",
-       explanation:"解：设节点 A 电压为 U，对节点 A 列 KCL（流出电流之和为 0）：\n(U − Us1)/R1 + (U − Us2)/R2 = 0\n即 U·(1/4 + 1/4) = 8/4 + 4/4 = 3\nU = 3/0.5 = 6 V。"},
-      {type:"solve", q:"如图，Us1=6V、R1=2Ω，Us2=3V、R2=1Ω，求节点 A 的电压 U。", fig:"node", answerText:"4 V",
-       explanation:"解：\nU = (6/2 + 3/1)/(1/2 + 1) = 6/1.5 = 4 V。"},
-      {type:"solve", q:"简述节点电压法解题的一般步骤。", answerText:"选参考节点→列节点电压方程→求解→求支路电流",
-       explanation:"解：\n① 选一个节点作参考（电位 0）。\n② 对其余节点列 KCL 方程（用节点电压表示各支路电流）。\n③ 解方程得各节点电压。\n④ 再由节点电压求出各支路电流。"},
-      {type:"solve", q:"如图，Us1=8V、R1=4Ω，Us2=4V、R2=4Ω，求流过 R1 的电流。", fig:"node", answerText:"0.5 A",
-       explanation:"解：先求节点电压 U = 6 V（见前面）。\n流过 R1 的电流 I = (Us1 − U)/R1 = (8 − 6)/4 = 0.5 A。"}
+      {type:"fill", q:"支路电流法以各支路的 ____ 为未知量。", answers:["电流"], answerText:"电流",
+       explanation:"支路电流法直接以 b 条支路的电流为未知量，列 b 个独立方程求解。"},
+      {type:"fill", q:"含 b 条支路、n 个节点的电路，独立 KCL 方程数为 ____ 个（用 n 表示）。", answers:["n-1","n−1"], answerText:"n−1",
+       explanation:"独立 KCL 方程数 = n−1 个（对除参考节点外的每个节点列）。"},
+      {type:"fill", q:"独立 KVL 方程数为 ____ 个（用 b、n 表示）。", answers:["b-n+1","b−n+1"], answerText:"b−n+1",
+       explanation:"独立 KVL 方程数 = 网孔数 = b−n+1 个。"},
+      {type:"solve", q:"某电路有 6 条支路、4 个节点，用支路电流法总共需要列多少个独立方程？其中 KCL、KVL 各几个？", answerText:"6 个；KCL 3 个、KVL 3 个",
+       explanation:"解：总方程数 = b = 6。\nKCL 方程 = n−1 = 3；KVL 方程 = b−n+1 = 3。\n3 + 3 = 6 = b。"},
+      {type:"solve", q:"如图，Us1=12V 串 R1=2Ω，Us2=4V 串 R3=4Ω，中间 R2=8Ω，用支路电流法求各支路电流（设方向均自上而下）。", fig:"branch", answerText:"I₁=−2A（实际向上）、I₂=1A、I₃=1A",
+       explanation:"解：设节点 A（上）电位为 U，下节点为 0。\nI₁=(U−Us1)/R1=(U−12)/2，I₂=U/8，I₃=(U−4)/4。\nKCL：I₁+I₂+I₃=0 → (U−12)/2 + U/8 + (U−4)/4 = 0\n通分：4(U−12)+U+2(U−4)=0 → 7U−56=0 → U=8V。\n代入：I₁=(8−12)/2=−2A（实际向上），I₂=8/8=1A，I₃=(8−4)/4=1A。"},
+      {type:"solve", q:"写出支路电流法解题的一般步骤。", answerText:"标支路电流→列 n−1 个 KCL→列 b−n+1 个 KVL→联立求解",
+       explanation:"解：\n① 标出各支路电流及其参考方向。\n② 对 n−1 个独立节点列 KCL 方程。\n③ 对 b−n+1 个独立回路列 KVL 方程。\n④ 联立解出各支路电流。"},
+      {type:"fill", q:"如图（同前题数据），中间支路 R2 上的电流 I₂ = ____ A。", fig:"branch", answers:["1","1A"], answerText:"1 A",
+       explanation:"由节点电压法 U=8V，I₂ = U/R2 = 8/8 = 1 A。"},
+      {type:"solve", q:"为什么支路电流法总共恰好列 b 个独立方程就够？", answerText:"n−1 个 KCL + b−n+1 个 KVL = b 个，正好等于未知支路电流数",
+       explanation:"解：KCL 给 n−1 个，KVL 给 b−n+1 个，两者相加正好 b 个独立方程，与 b 条支路电流（未知量）数目相等，故可唯一求解。"}
     ]
   },
   {
-    id:12, title:"网孔电流法", sub:"以网孔电流为未知量",
+    id:10, title:"第3章·网孔电流法", sub:"以网孔电流为未知量",
     figs:{
       mesh:"<svg viewBox='0 0 340 170' xmlns='http://www.w3.org/2000/svg'><line x1='50' y1='140' x2='300' y2='140' stroke='#333' stroke-width='2'/><line x1='50' y1='30' x2='50' y2='70' stroke='#333' stroke-width='2'/><circle cx='50' cy='85' r='15' fill='#fff' stroke='#333' stroke-width='2'/><line x1='50' y1='100' x2='50' y2='140' stroke='#333' stroke-width='2'/><text x='50' y='80' text-anchor='middle' font-size='12' fill='#333'>+</text><text x='50' y='94' text-anchor='middle' font-size='12' fill='#333'>−</text><text x='22' y='89' text-anchor='middle' font-size='13' fill='#333'>Us1</text><line x1='50' y1='30' x2='80' y2='30' stroke='#333' stroke-width='2'/><rect x='80' y='18' width='44' height='24' fill='#fff' stroke='#333' stroke-width='2'/><line x1='124' y1='30' x2='175' y2='30' stroke='#333' stroke-width='2'/><text x='102' y='12' text-anchor='middle' font-size='13' fill='#333'>R1</text><line x1='175' y1='30' x2='200' y2='30' stroke='#333' stroke-width='2'/><rect x='200' y='18' width='44' height='24' fill='#fff' stroke='#333' stroke-width='2'/><line x1='244' y1='30' x2='300' y2='30' stroke='#333' stroke-width='2'/><text x='222' y='12' text-anchor='middle' font-size='13' fill='#333'>R2</text><line x1='175' y1='30' x2='175' y2='72' stroke='#333' stroke-width='2'/><rect x='164' y='72' width='22' height='30' fill='#fff' stroke='#333' stroke-width='2'/><line x1='175' y1='102' x2='175' y2='140' stroke='#333' stroke-width='2'/><text x='146' y='92' text-anchor='middle' font-size='13' fill='#333'>R3</text><line x1='300' y1='30' x2='300' y2='70' stroke='#333' stroke-width='2'/><circle cx='300' cy='85' r='15' fill='#fff' stroke='#333' stroke-width='2'/><line x1='300' y1='100' x2='300' y2='140' stroke='#333' stroke-width='2'/><text x='300' y='80' text-anchor='middle' font-size='12' fill='#333'>−</text><text x='300' y='94' text-anchor='middle' font-size='12' fill='#333'>+</text><text x='328' y='89' text-anchor='middle' font-size='13' fill='#333'>Us2</text><text x='92' y='116' font-size='14' fill='#333'>I₁</text><text x='252' y='116' font-size='14' fill='#333'>I₂</text></svg>"
     },
     questions:[
-      {type:"choice", q:"网孔电流法求解时，未知量是？", options:["各网孔的假想电流","节点电压","支路电压","电阻"], answer:0,
-       explanation:"网孔电流法以各网孔的假想环流为未知量，先求网孔电流，再合成支路电流。"},
+      {type:"fill", q:"网孔电流法以各网孔的 ____ 电流为未知量。", answers:["网孔","假想","环流"], answerText:"网孔（假想环流）",
+       explanation:"网孔电流法以各网孔的假想环流为未知量，支路电流由相邻网孔电流合成。"},
       {type:"fill", q:"网孔电流法列写方程的依据是 ____ 定律。", answers:["KVL","基尔霍夫电压"], answerText:"KVL",
-       explanation:"对每个网孔沿网孔电流方向列 KVL 方程。"},
+       explanation:"对每个网孔沿网孔电流绕行方向列 KVL 方程。"},
       {type:"fill", q:"若电路有 3 个网孔，需要列 ____ 个方程。", answers:["3","三个"], answerText:"3",
        explanation:"每个网孔列一个 KVL 方程，网孔数 = 方程数。"},
-      {type:"fill", q:"网孔电流是一种 ____ 电流（填“实际”或“假想”）。", answers:["假想","虚构"], answerText:"假想",
-       explanation:"网孔电流是为了列方程而假设的环流，实际支路电流由相邻网孔电流合成。"},
       {type:"solve", q:"如图，R1=R2=R3=1Ω，Us1=Us2=3V，用网孔电流法求网孔电流 I₁ 和 I₂。", fig:"mesh", answerText:"I₁=1A，I₂=−1A",
-       explanation:"解：设网孔电流顺时针。\n左网孔：3 = (1+1)I₁ − 1·I₂，即 3 = 2I₁ − I₂。\n右网孔：3 = I₁ − 2I₂（因 Us2 极性相反）。\n两式相减得 I₂ = −I₁，代入 3 = 2I₁ − (−I₁) = 3I₁，得 I₁ = 1A、I₂ = −1A。\n负号表示 I₂ 实际方向与假设相反。"},
-      {type:"solve", q:"接上题，求流过中间电阻 R3 的电流。", answerText:"2 A",
+       explanation:"解：设网孔电流顺时针。\n左网孔：3 = (1+1)I₁ − 1·I₂，即 3 = 2I₁ − I₂。\n右网孔：3 = I₁ − 2I₂（Us2 极性相反）。\n两式相减：0 = I₁ + I₂ → I₂ = −I₁，代入 3 = 2I₁ −(−I₁) = 3I₁，得 I₁=1A、I₂=−1A。"},
+      {type:"solve", q:"接上题（R1=R2=R3=1Ω，Us1=Us2=3V），求流过中间电阻 R3 的电流。", fig:"mesh", answerText:"2 A",
        explanation:"解：R3 上电流 I = I₁ − I₂ = 1 − (−1) = 2 A，方向自上而下。"},
-      {type:"solve", q:"简述网孔电流法解题的一般步骤。", answerText:"设网孔电流→列 KVL→求解→合成支路电流",
-       explanation:"解：\n① 标出各网孔电流（一般取同一绕向）。\n② 对每个网孔列 KVL 方程。\n③ 解方程组得网孔电流。\n④ 由网孔电流合成各支路电流。"},
       {type:"solve", q:"如图，R1=R2=2Ω、R3=4Ω，Us1=Us2=10V，用网孔电流法求两网孔电流。", fig:"mesh", answerText:"I₁=1A，I₂=−1A",
-       explanation:"解：\n左网孔：10 = (2+4)I₁ − 4I₂，即 10 = 6I₁ − 4I₂。\n右网孔：10 = 4I₁ − 6I₂。\n两式相减：0 = 2I₁ + 2I₂ → I₂ = −I₁。\n代入：10 = 6I₁ − 4(−I₁) = 10I₁ → I₁ = 1A，I₂ = −1A。"}
+       explanation:"解：\n左网孔：10 = (2+4)I₁ − 4I₂，即 10 = 6I₁ − 4I₂。\n右网孔：10 = 4I₁ − 6I₂。\n相减：0 = 2I₁ + 2I₂ → I₂ = −I₁。\n代入：10 = 6I₁ − 4(−I₁) = 10I₁ → I₁=1A，I₂=−1A。"},
+      {type:"solve", q:"网孔电流法方程中，自阻、互阻的含义和符号分别是什么？", answerText:"自阻=本网孔电阻之和(恒正)；互阻=相邻网孔公共电阻(同向取负、反向取正)",
+       explanation:"解：自阻 = 本网孔所有电阻之和，恒为正；\n互阻 = 相邻两网孔公共支路电阻，当两网孔电流方向相同时取负号、相反时取正号。"},
+      {type:"solve", q:"若某理想电流源恰好在两个网孔的公共支路上（非边界），网孔电流法应如何处理？", answerText:"设电流源两端电压为未知量，并补充电流源电流=相邻网孔电流差",
+       explanation:"解：在电流源支路两端设一个未知电压 Ux 列入 KVL 方程，同时补充方程：电流源电流 = 相邻两网孔电流之差。这样方程数仍与未知数相等。"}
     ]
   },
   {
-    id:13, title:"叠加定理", sub:"多电源分别作用",
+    id:11, title:"第3章·节点电压法", sub:"以节点电位为未知量",
+    figs:{
+      node:"<svg viewBox='0 0 320 170' xmlns='http://www.w3.org/2000/svg'><line x1='80' y1='40' x2='260' y2='40' stroke='#333' stroke-width='2'/><text x='60' y='44' font-size='13' fill='#333'>A</text><line x1='110' y1='40' x2='110' y2='64' stroke='#333' stroke-width='2'/><circle cx='110' cy='76' r='12' fill='#fff' stroke='#333' stroke-width='2'/><text x='110' y='72' text-anchor='middle' font-size='11' fill='#333'>+</text><text x='110' y='81' text-anchor='middle' font-size='11' fill='#333'>−</text><line x1='110' y1='88' x2='110' y2='102' stroke='#333' stroke-width='2'/><rect x='99' y='102' width='22' height='24' fill='#fff' stroke='#333' stroke-width='2'/><line x1='110' y1='126' x2='110' y2='140' stroke='#333' stroke-width='2'/><text x='88' y='80' text-anchor='middle' font-size='13' fill='#333'>Us1</text><text x='134' y='118' text-anchor='middle' font-size='13' fill='#333'>R1</text><line x1='230' y1='40' x2='230' y2='64' stroke='#333' stroke-width='2'/><rect x='219' y='64' width='22' height='24' fill='#fff' stroke='#333' stroke-width='2'/><line x1='230' y1='88' x2='230' y2='102' stroke='#333' stroke-width='2'/><circle cx='230' cy='114' r='12' fill='#fff' stroke='#333' stroke-width='2'/><text x='230' y='110' text-anchor='middle' font-size='11' fill='#333'>+</text><text x='230' y='119' text-anchor='middle' font-size='11' fill='#333'>−</text><line x1='230' y1='126' x2='230' y2='140' stroke='#333' stroke-width='2'/><text x='253' y='78' text-anchor='middle' font-size='13' fill='#333'>R2</text><text x='256' y='118' text-anchor='middle' font-size='13' fill='#333'>Us2</text><line x1='80' y1='140' x2='260' y2='140' stroke='#333' stroke-width='2'/><line x1='170' y1='140' x2='170' y2='150' stroke='#333' stroke-width='2'/><line x1='160' y1='150' x2='180' y2='150' stroke='#333' stroke-width='2'/><line x1='164' y1='155' x2='176' y2='155' stroke='#333' stroke-width='2'/></svg>"
+    },
+    questions:[
+      {type:"fill", q:"节点电压法以各独立节点对参考节点的 ____ 为未知量。", answers:["电压","电位"], answerText:"电压（电位）",
+       explanation:"节点电压法以各独立节点对参考节点的电压为未知量，先求节点电压再求支路电流。"},
+      {type:"fill", q:"n 个节点的电路，独立节点电压方程数为 ____ 个（用 n 表示）。", answers:["n-1","n−1"], answerText:"n−1",
+       explanation:"n 个节点中选一个作参考（电位 0），对其余 n−1 个节点各列一个方程。"},
+      {type:"fill", q:"节点电压法中，参考节点的电位取 ____ V。", answers:["0","零"], answerText:"0",
+       explanation:"参考节点（常取接地端）电位规定为 0。"},
+      {type:"solve", q:"如图，Us1=8V、R1=4Ω，Us2=4V、R2=4Ω，用节点电压法求节点 A 的电压。", fig:"node", answerText:"6 V",
+       explanation:"解：设节点 A 电压为 U，对 A 列 KCL（流出电流和为 0）：\n(U−Us1)/R1 + (U−Us2)/R2 = 0\n即 U(1/4+1/4) = 8/4 + 4/4 = 3，U = 3/0.5 = 6 V。"},
+      {type:"solve", q:"如图，Us1=6V、R1=2Ω，Us2=3V、R2=1Ω，求节点 A 的电压 U。", fig:"node", answerText:"4 V",
+       explanation:"解：弥尔曼公式 U = (6/2 + 3/1)/(1/2 + 1) = (3+3)/1.5 = 4 V。"},
+      {type:"solve", q:"节点电压法方程中，自导、互导的含义和符号分别是什么？", answerText:"自导=连到本节点所有电导之和(正)；互导=相邻节点间电导之和(负)",
+       explanation:"解：自导 = 与某节点相连的所有支路电导之和，恒为正；\n互导 = 两相邻节点之间所有电导之和，在方程中恒取负号。"},
+      {type:"solve", q:"含理想电压源（无串联电阻）的支路，用节点电压法如何处理？", answerText:"取电压源一端为参考节点，或把电压源电流设为未知量补充方程",
+       explanation:"解：常用两种办法：\n① 把理想电压源的一端选为参考节点，则另一端节点电压已知，少列一个方程；\n② 设电压源支路电流为未知量，并补充“两端节点电压差 = 电压源电压”的方程。"},
+      {type:"solve", q:"如图，Us1=8V、R1=4Ω，Us2=4V、R2=4Ω，求流过 R1 的电流。", fig:"node", answerText:"0.5 A",
+       explanation:"解：先求 U=6V（见前）。\n流过 R1 的电流 I = (Us1 − U)/R1 = (8 − 6)/4 = 0.5 A。"}
+    ]
+  },
+  {
+    id:12, title:"第3章·回路电流法与受控源", sub:"含受控源电路的分析",
+    figs:{},
+    questions:[
+      {type:"fill", q:"回路电流法以各 ____ 的电流为未知量。", answers:["独立回路","回路"], answerText:"独立回路",
+       explanation:"回路电流法以一组独立回路的假想环流为未知量，列 KVL 方程求解。"},
+      {type:"fill", q:"回路电流法独立方程数 = ____（用 b、n 表示）。", answers:["b-n+1","b−n+1"], answerText:"b−n+1",
+       explanation:"独立回路数 = b−n+1，正好是独立 KVL 方程数。"},
+      {type:"solve", q:"网孔电流法与回路电流法是什么关系？", answerText:"网孔电流法是回路电流法的特例",
+       explanation:"解：网孔是一组特殊的独立回路，所以网孔电流法是回路电流法的一种特例。一般回路电流法可自由选择独立回路，更灵活。"},
+      {type:"fill", q:"受控源有哪四种类型（写出英文缩写）？", answers:["VCVS VCCS CCVS CCCS","VCVS、VCCS、CCVS、CCCS"], answerText:"VCVS、VCCS、CCVS、CCCS",
+       explanation:"按控制量（电压/电流）与被控量（电压/电流）组合，共四种：\nVCVS 电压控制电压源、VCCS 电压控制电流源、CCVS 电流控制电压源、CCCS 电流控制电流源。"},
+      {type:"solve", q:"受控电压源 3u（u 为某电阻两端电压），当 u=2V 时，该受控源电压为多少？", answerText:"6 V",
+       explanation:"解：受控源电压 = 3·u = 3×2 = 6 V。"},
+      {type:"solve", q:"含受控源电路列方程时，应如何处理受控源？", answerText:"先把受控源当独立源列方程，再用控制量表示受控量并整理",
+       explanation:"解：列方程时先把受控源当作独立源处理，然后将其受控量用控制量（支路电流或节点电压）表示出来，移项整理成标准形式。"},
+      {type:"solve", q:"用叠加定理分析含受控源电路时，受控源能否像独立源那样“置零”？", answerText:"不能，受控源必须保留",
+       explanation:"解：叠加定理只对各独立源单独作用求和；受控源不能置零，必须始终保留在电路中（它的值由当前工作状态决定）。"},
+      {type:"solve", q:"回路中 Us=12V、R1=1Ω、R2=2Ω 串联一个受控电压源 3u（u 为 R1 两端电压），求回路电流 i。", answerText:"2 A",
+       explanation:"解：u = i·R1 = i。\nKVL：Us = R1·i + 3u + R2·i = i + 3i + 2i = 6i。\n12 = 6i → i = 2 A。（此时 u=2V，受控源=6V）"}
+    ]
+  }
+);
+
+window.DAYS = window.DAYS || [];
+window.DAYS.push(
+  {
+    id:13, title:"第4章·叠加定理", sub:"多电源分别作用",
     figs:{
       sup:"<svg viewBox='0 0 340 170' xmlns='http://www.w3.org/2000/svg'><line x1='50' y1='140' x2='300' y2='140' stroke='#333' stroke-width='2'/><line x1='50' y1='30' x2='50' y2='70' stroke='#333' stroke-width='2'/><circle cx='50' cy='85' r='15' fill='#fff' stroke='#333' stroke-width='2'/><line x1='50' y1='100' x2='50' y2='140' stroke='#333' stroke-width='2'/><text x='50' y='80' text-anchor='middle' font-size='12' fill='#333'>+</text><text x='50' y='94' text-anchor='middle' font-size='12' fill='#333'>−</text><text x='22' y='89' text-anchor='middle' font-size='13' fill='#333'>Us1</text><line x1='50' y1='30' x2='80' y2='30' stroke='#333' stroke-width='2'/><rect x='80' y='18' width='44' height='24' fill='#fff' stroke='#333' stroke-width='2'/><line x1='124' y1='30' x2='175' y2='30' stroke='#333' stroke-width='2'/><text x='102' y='12' text-anchor='middle' font-size='13' fill='#333'>R1</text><line x1='175' y1='30' x2='200' y2='30' stroke='#333' stroke-width='2'/><rect x='200' y='18' width='44' height='24' fill='#fff' stroke='#333' stroke-width='2'/><line x1='244' y1='30' x2='300' y2='30' stroke='#333' stroke-width='2'/><text x='222' y='12' text-anchor='middle' font-size='13' fill='#333'>R2</text><line x1='175' y1='30' x2='175' y2='72' stroke='#333' stroke-width='2'/><rect x='164' y='72' width='22' height='30' fill='#fff' stroke='#333' stroke-width='2'/><line x1='175' y1='102' x2='175' y2='140' stroke='#333' stroke-width='2'/><text x='146' y='92' text-anchor='middle' font-size='13' fill='#333'>R3</text><line x1='300' y1='30' x2='300' y2='70' stroke='#333' stroke-width='2'/><circle cx='300' cy='85' r='15' fill='#fff' stroke='#333' stroke-width='2'/><line x1='300' y1='100' x2='300' y2='140' stroke='#333' stroke-width='2'/><text x='300' y='80' text-anchor='middle' font-size='12' fill='#333'>−</text><text x='300' y='94' text-anchor='middle' font-size='12' fill='#333'>+</text><text x='328' y='89' text-anchor='middle' font-size='13' fill='#333'>Us2</text><text x='92' y='116' font-size='14' fill='#333'>I₁</text><text x='252' y='116' font-size='14' fill='#333'>I₂</text></svg>"
     },
     questions:[
-      {type:"choice", q:"叠加定理只适用于？", options:["线性电路","非线性电路","任意电路","含二极管电路"], answer:0,
-       explanation:"叠加定理只适用于线性电路（电阻、线性受控源、独立源构成的电路）。"},
+      {type:"fill", q:"叠加定理只适用于 ____ 电路。", answers:["线性"], answerText:"线性",
+       explanation:"叠加定理只适用于线性电路（由电阻、线性受控源、独立源构成的电路）。"},
       {type:"fill", q:"求某一独立电压源单独作用时，其他独立电压源应 ____（填“短路”或“开路”）。", answers:["短路","置零"], answerText:"短路",
-       explanation:"电压源置零就是令其电压为 0，即用一根导线（短路）代替。"},
+       explanation:"电压源置零就是令其电压为 0，即用导线短路代替。"},
       {type:"fill", q:"求某一独立电流源单独作用时，其他独立电流源应 ____（填“短路”或“开路”）。", answers:["开路","断开"], answerText:"开路",
        explanation:"电流源置零就是令其电流为 0，即断开（开路）。"},
       {type:"fill", q:"叠加定理中，总响应等于各电源单独作用响应的 ____。", answers:["代数和","相加","叠加"], answerText:"代数和",
-       explanation:"把各电源单独作用的结果求代数和（注意方向符号）。"},
+       explanation:"各电源单独作用的分响应按参考方向求代数和（注意符号）。"},
       {type:"solve", q:"如图，R1=R2=R3=1Ω，Us1=Us2=3V，用叠加定理求流过 R3 的电流。", fig:"sup", answerText:"2 A",
-       explanation:"解：\n① Us1 单独作用（Us2 短路）：R2 被短接，R3 与 R2 并联后串 R1。\n   总电流 I = 3/(1 + 0.5) = 2A，分到 R3 上 I₃′ = 2×(1/2) = 1A。\n② Us2 单独作用（Us1 短路）：同理 I₃″ = 1A。\n③ 叠加：I₃ = 1 + 1 = 2 A。"},
+       explanation:"解：\n① Us1 单独作用（Us2 短路）：R2 被短接，R3∥R2 再串 R1。\n   总电流 I = 3/(1 + 1∥1) = 3/1.5 = 2A，分到 R3：I₃′=2×(1/2)=1A。\n② Us2 单独作用：同理 I₃″=1A。\n③ 叠加：I₃ = 1+1 = 2 A。"},
       {type:"solve", q:"如图，R1=R2=R3=1Ω，Us1=3V，求 Us1 单独作用时流过 R3 的电流。", fig:"sup", answerText:"1 A",
-       explanation:"解：Us1 单独作用（Us2 短路，R2 被短接）：\n总电流 I = 3/(1 + 1∥1) = 3/1.5 = 2A，\n分到 R3：I₃′ = 2 × (R2/(R2+R3)) = 2 × (1/2) = 1 A。"},
+       explanation:"解：Us1 单独作用（Us2 短路，R2 被短接）：\n总电流 I = 3/(1 + 1∥1) = 3/1.5 = 2A，\n分到 R3：I₃′ = 2 × (R2/(R2+R3)) = 2×(1/2) = 1 A。"},
       {type:"solve", q:"简述叠加定理解题的一般步骤。", answerText:"逐源单独作用→求分响应→代数和",
-       explanation:"解：\n① 每次只保留一个独立源，其余电压源短路、电流源开路。\n② 分别求出各源单独作用时的响应（如某支路电流）。\n③ 将各分响应按参考方向求代数和。"},
+       explanation:"解：\n① 每次只保留一个独立源，其余电压源短路、电流源开路。\n② 分别求各源单独作用时的响应（如某支路电流）。\n③ 将各分响应按参考方向求代数和。"},
       {type:"solve", q:"如图，R1=R2=2Ω、R3=4Ω，Us1=Us2=10V，用叠加定理求流过 R3 的电流。", fig:"sup", answerText:"2 A",
-       explanation:"解：\nUs1 单独作用：R2∥R3 = 2∥4 = 4/3Ω，总电流 I = 10/(2 + 4/3) = 3A，\nI₃′ = 3 × (2/(2+4)) = 1A。\nUs2 单独作用：I₃″ = 1A。\n叠加：I₃ = 1 + 1 = 2 A。"}
+       explanation:"解：\nUs1 单独作用：R2∥R3 = 2∥4 = 4/3Ω，总电流 I = 10/(2+4/3) = 3A，\nI₃′ = 3×(2/(2+4)) = 1A。\nUs2 单独作用：I₃″ = 1A。\n叠加：I₃ = 1+1 = 2 A。"}
     ]
   },
   {
-    id:14, title:"戴维南定理", sub:"含源网络的等效",
+    id:14, title:"第4章·戴维南定理", sub:"含源网络的等效",
     figs:{
       thev:"<svg viewBox='0 0 320 180' xmlns='http://www.w3.org/2000/svg'><line x1='50' y1='40' x2='50' y2='80' stroke='#333' stroke-width='2'/><circle cx='50' cy='95' r='15' fill='#fff' stroke='#333' stroke-width='2'/><line x1='50' y1='110' x2='50' y2='150' stroke='#333' stroke-width='2'/><text x='50' y='90' text-anchor='middle' font-size='12' fill='#333'>+</text><text x='50' y='104' text-anchor='middle' font-size='12' fill='#333'>−</text><text x='20' y='99' text-anchor='middle' font-size='13' fill='#333'>Us</text><line x1='50' y1='40' x2='105' y2='40' stroke='#333' stroke-width='2'/><rect x='105' y='28' width='44' height='24' fill='#fff' stroke='#333' stroke-width='2'/><line x1='149' y1='40' x2='230' y2='40' stroke='#333' stroke-width='2'/><text x='127' y='22' text-anchor='middle' font-size='13' fill='#333'>R1</text><line x1='230' y1='40' x2='230' y2='72' stroke='#333' stroke-width='2'/><rect x='219' y='72' width='22' height='30' fill='#fff' stroke='#333' stroke-width='2'/><line x1='230' y1='102' x2='230' y2='150' stroke='#333' stroke-width='2'/><text x='248' y='90' text-anchor='middle' font-size='13' fill='#333'>R2</text><line x1='50' y1='150' x2='230' y2='150' stroke='#333' stroke-width='2'/><circle cx='230' cy='40' r='4' fill='#fff' stroke='#333' stroke-width='2'/><circle cx='230' cy='150' r='4' fill='#fff' stroke='#333' stroke-width='2'/><text x='243' y='44' font-size='14' fill='#333'>a</text><text x='243' y='154' font-size='14' fill='#333'>b</text></svg>"
     },
     questions:[
-      {type:"choice", q:"戴维南定理把一个含独立源的线性网络等效为？", options:["电压源与电阻串联","电流源与电阻并联","一个电阻","一个电流源"], answer:0,
+      {type:"fill", q:"戴维南定理把一个含独立源的线性二端网络等效为 ____ 与电阻串联。", answers:["电压源"], answerText:"电压源",
        explanation:"戴维南定理：含独立源的线性二端网络，对外可等效为一个电压源 Vth 与电阻 Rth 串联。"},
       {type:"fill", q:"戴维南等效电压 Vth 等于端口处的 ____ 电压（填“开路”或“短路”）。", answers:["开路"], answerText:"开路",
-       explanation:"Vth 就是外电路断开时，端口 a-b 之间的开路电压。"},
-      {type:"fill", q:"求 Rth 时，网络内独立电压源应 ____。", answers:["短路","置零"], answerText:"短路",
-       explanation:"求等效电阻时要把独立源置零：电压源短路、电流源开路，再看端口处的入端电阻。"},
+       explanation:"Vth 就是外电路断开时 a-b 端口之间的开路电压。"},
+      {type:"fill", q:"求 Rth 时，网络内独立电压源应 ____（填“短路”或“开路”）。", answers:["短路","置零"], answerText:"短路",
+       explanation:"求等效电阻时独立源置零：电压源短路、电流源开路，再求端口入端电阻。"},
       {type:"fill", q:"戴维南等效电阻 Rth 是独立源置零后，从端口看进去的 ____ 电阻。", answers:["入端","等效","输入"], answerText:"入端",
        explanation:"Rth 就是独立源置零后 a-b 端口的入端等效电阻。"},
       {type:"solve", q:"如图，Us=12V、R1=R2=2Ω，求 a-b 端口的戴维南等效电路（Vth 和 Rth）。", fig:"thev", answerText:"Vth=6V，Rth=1Ω",
-       explanation:"解：\n① 开路电压（分压）：Vth = Us × R2/(R1+R2) = 12 × 2/4 = 6 V。\n② 源短路后 Rth = R1∥R2 = 2∥2 = 1 Ω。\n故等效为 6V 电压源串 1Ω 电阻。"},
+       explanation:"解：\n① 开路电压（分压）：Vth = Us×R2/(R1+R2) = 12×2/4 = 6 V。\n② 源短路后 Rth = R1∥R2 = 2∥2 = 1 Ω。\n故等效为 6V 电压源串 1Ω 电阻。"},
       {type:"solve", q:"如图，Us=12V、R1=R2=2Ω，求开路电压 Vth。", fig:"thev", answerText:"6 V",
-       explanation:"解：a-b 开路时，R2 上的分压即为 Vth：\nVth = 12 × 2/(2+2) = 6 V。"},
+       explanation:"解：a-b 开路时，R2 上的分压即 Vth：\nVth = 12×2/(2+2) = 6 V。"},
       {type:"solve", q:"如图，Us=12V、R1=R2=2Ω，求戴维南等效电阻 Rth。", fig:"thev", answerText:"1 Ω",
-       explanation:"解：把 Us 短路，R1 与 R2 并联：\nRth = 2∥2 = 1 Ω。"},
+       explanation:"解：把 Us 短路，R1 与 R2 并联：Rth = 2∥2 = 1 Ω。"},
       {type:"solve", q:"如图，Us=8V、R1=R2=4Ω，求戴维南等效电路。", fig:"thev", answerText:"Vth=4V，Rth=2Ω",
-       explanation:"解：\nVth = 8 × 4/(4+4) = 4 V。\nRth = 4∥4 = 2 Ω。"}
+       explanation:"解：\nVth = 8×4/(4+4) = 4 V。\nRth = 4∥4 = 2 Ω。"}
     ]
   },
   {
-    id:15, title:"最大功率传输", sub:"负载匹配",
+    id:15, title:"第4章·诺顿定理", sub:"电流源与电阻并联",
     figs:{
       thev:"<svg viewBox='0 0 320 180' xmlns='http://www.w3.org/2000/svg'><line x1='50' y1='40' x2='50' y2='80' stroke='#333' stroke-width='2'/><circle cx='50' cy='95' r='15' fill='#fff' stroke='#333' stroke-width='2'/><line x1='50' y1='110' x2='50' y2='150' stroke='#333' stroke-width='2'/><text x='50' y='90' text-anchor='middle' font-size='12' fill='#333'>+</text><text x='50' y='104' text-anchor='middle' font-size='12' fill='#333'>−</text><text x='20' y='99' text-anchor='middle' font-size='13' fill='#333'>Us</text><line x1='50' y1='40' x2='105' y2='40' stroke='#333' stroke-width='2'/><rect x='105' y='28' width='44' height='24' fill='#fff' stroke='#333' stroke-width='2'/><line x1='149' y1='40' x2='230' y2='40' stroke='#333' stroke-width='2'/><text x='127' y='22' text-anchor='middle' font-size='13' fill='#333'>R1</text><line x1='230' y1='40' x2='230' y2='72' stroke='#333' stroke-width='2'/><rect x='219' y='72' width='22' height='30' fill='#fff' stroke='#333' stroke-width='2'/><line x1='230' y1='102' x2='230' y2='150' stroke='#333' stroke-width='2'/><text x='248' y='90' text-anchor='middle' font-size='13' fill='#333'>R2</text><line x1='50' y1='150' x2='230' y2='150' stroke='#333' stroke-width='2'/><circle cx='230' cy='40' r='4' fill='#fff' stroke='#333' stroke-width='2'/><circle cx='230' cy='150' r='4' fill='#fff' stroke='#333' stroke-width='2'/><text x='243' y='44' font-size='14' fill='#333'>a</text><text x='243' y='154' font-size='14' fill='#333'>b</text></svg>"
     },
     questions:[
-      {type:"choice", q:"最大功率传输定理：负载电阻 RL 等于什么时获得最大功率？", options:["戴维南等效内阻 Rth","零","无穷大","电源电压"], answer:0,
+      {type:"fill", q:"诺顿定理把一个含独立源的线性二端网络等效为 ____ 与电阻并联。", answers:["电流源"], answerText:"电流源",
+       explanation:"诺顿定理：含独立源的线性二端网络，对外可等效为一个电流源 Isc 与电阻 Rth 并联。"},
+      {type:"fill", q:"诺顿等效电流 Isc 等于端口处的 ____ 电流（填“开路”或“短路”）。", answers:["短路"], answerText:"短路",
+       explanation:"Isc 就是把 a-b 端口短接后，流过短路线的电流。"},
+      {type:"fill", q:"如图，Us=12V、R1=R2=2Ω，a-b 短路电流 Isc = ____ A。", fig:"thev", answers:["6","6A"], answerText:"6 A",
+       explanation:"a-b 短接后 R2 被短路，Isc = Us/R1 = 12/2 = 6 A。"},
+      {type:"fill", q:"诺顿等效电阻 Rth 与同一网络的戴维南等效电阻 ____。", answers:["相等","相同"], answerText:"相等",
+       explanation:"诺顿电阻和戴维南电阻是同一个 Rth，都用“独立源置零后求入端电阻”得到。"},
+      {type:"solve", q:"如图，Us=12V、R1=R2=2Ω，求 a-b 端口的诺顿等效电路（Isc 和 Rth）。", fig:"thev", answerText:"Isc=6A，Rth=1Ω",
+       explanation:"解：\n① 短路电流：Isc = Us/R1 = 12/2 = 6 A。\n② Rth = R1∥R2 = 2∥2 = 1 Ω。\n故等效为 6A 电流源与 1Ω 电阻并联。"},
+      {type:"solve", q:"如图，Us=12V、R1=R2=2Ω，求短路电流 Isc。", fig:"thev", answerText:"6 A",
+       explanation:"解：a-b 短接后 R2 被短路，电流只流经 R1：Isc = 12/2 = 6 A。"},
+      {type:"solve", q:"戴维南等效与诺顿等效之间如何相互转换？", answerText:"Vth = Isc·Rth，电阻相同，串并联互换",
+       explanation:"解：两者是同一网络的两种等效形式：\nVth = Isc·Rth，Rth 相同。\n戴维南（电压源串电阻）↔ 诺顿（电流源并电阻）。"},
+      {type:"solve", q:"如图，Us=8V、R1=R2=4Ω，求诺顿等效电路。", fig:"thev", answerText:"Isc=2A，Rth=2Ω",
+       explanation:"解：\nIsc = 8/4 = 2 A，Rth = 4∥4 = 2 Ω。\n故为 2A 电流源并 2Ω 电阻。"}
+    ]
+  },
+  {
+    id:16, title:"第4章·最大功率传输", sub:"负载匹配",
+    figs:{
+      thev:"<svg viewBox='0 0 320 180' xmlns='http://www.w3.org/2000/svg'><line x1='50' y1='40' x2='50' y2='80' stroke='#333' stroke-width='2'/><circle cx='50' cy='95' r='15' fill='#fff' stroke='#333' stroke-width='2'/><line x1='50' y1='110' x2='50' y2='150' stroke='#333' stroke-width='2'/><text x='50' y='90' text-anchor='middle' font-size='12' fill='#333'>+</text><text x='50' y='104' text-anchor='middle' font-size='12' fill='#333'>−</text><text x='20' y='99' text-anchor='middle' font-size='13' fill='#333'>Us</text><line x1='50' y1='40' x2='105' y2='40' stroke='#333' stroke-width='2'/><rect x='105' y='28' width='44' height='24' fill='#fff' stroke='#333' stroke-width='2'/><line x1='149' y1='40' x2='230' y2='40' stroke='#333' stroke-width='2'/><text x='127' y='22' text-anchor='middle' font-size='13' fill='#333'>R1</text><line x1='230' y1='40' x2='230' y2='72' stroke='#333' stroke-width='2'/><rect x='219' y='72' width='22' height='30' fill='#fff' stroke='#333' stroke-width='2'/><line x1='230' y1='102' x2='230' y2='150' stroke='#333' stroke-width='2'/><text x='248' y='90' text-anchor='middle' font-size='13' fill='#333'>R2</text><line x1='50' y1='150' x2='230' y2='150' stroke='#333' stroke-width='2'/><circle cx='230' cy='40' r='4' fill='#fff' stroke='#333' stroke-width='2'/><circle cx='230' cy='150' r='4' fill='#fff' stroke='#333' stroke-width='2'/><text x='243' y='44' font-size='14' fill='#333'>a</text><text x='243' y='154' font-size='14' fill='#333'>b</text></svg>"
+    },
+    questions:[
+      {type:"fill", q:"最大功率传输定理：负载电阻 RL 等于 ____ 时获得最大功率。", answers:["Rth","戴维南等效内阻","内阻"], answerText:"戴维南等效内阻 Rth",
        explanation:"当负载电阻 RL 等于戴维南等效内阻 Rth 时，负载获得最大功率。"},
       {type:"fill", q:"最大功率 Pmax = Vth² / (4·____)。", answers:["Rth","R","内阻"], answerText:"Rth",
        explanation:"Pmax = Vth²/(4·Rth)，其中 Rth 为戴维南等效内阻。"},
@@ -583,241 +613,122 @@ window.DAYS.push(
 window.DAYS = window.DAYS || [];
 window.DAYS.push(
   {
-    id:16, title:"诺顿定理", sub:"电流源与电阻并联",
+    id:17, title:"第6章·电容与电感元件", sub:"储能与伏安关系",
     figs:{
-      thev:"<svg viewBox='0 0 320 180' xmlns='http://www.w3.org/2000/svg'><line x1='50' y1='40' x2='50' y2='80' stroke='#333' stroke-width='2'/><circle cx='50' cy='95' r='15' fill='#fff' stroke='#333' stroke-width='2'/><line x1='50' y1='110' x2='50' y2='150' stroke='#333' stroke-width='2'/><text x='50' y='90' text-anchor='middle' font-size='12' fill='#333'>+</text><text x='50' y='104' text-anchor='middle' font-size='12' fill='#333'>−</text><text x='20' y='99' text-anchor='middle' font-size='13' fill='#333'>Us</text><line x1='50' y1='40' x2='105' y2='40' stroke='#333' stroke-width='2'/><rect x='105' y='28' width='44' height='24' fill='#fff' stroke='#333' stroke-width='2'/><line x1='149' y1='40' x2='230' y2='40' stroke='#333' stroke-width='2'/><text x='127' y='22' text-anchor='middle' font-size='13' fill='#333'>R1</text><line x1='230' y1='40' x2='230' y2='72' stroke='#333' stroke-width='2'/><rect x='219' y='72' width='22' height='30' fill='#fff' stroke='#333' stroke-width='2'/><line x1='230' y1='102' x2='230' y2='150' stroke='#333' stroke-width='2'/><text x='248' y='90' text-anchor='middle' font-size='13' fill='#333'>R2</text><line x1='50' y1='150' x2='230' y2='150' stroke='#333' stroke-width='2'/><circle cx='230' cy='40' r='4' fill='#fff' stroke='#333' stroke-width='2'/><circle cx='230' cy='150' r='4' fill='#fff' stroke='#333' stroke-width='2'/><text x='243' y='44' font-size='14' fill='#333'>a</text><text x='243' y='154' font-size='14' fill='#333'>b</text></svg>"
-    },
-    questions:[
-      {type:"choice", q:"诺顿定理把一个含独立源的线性网络等效为？", options:["电流源与电阻并联","电压源与电阻串联","一个电阻","一个电压源"], answer:0,
-       explanation:"诺顿定理：含独立源的线性二端网络，对外可等效为一个电流源 Isc 与电阻 Rth 并联。"},
-      {type:"fill", q:"诺顿等效电流 Isc 等于端口处的 ____ 电流（填“开路”或“短路”）。", answers:["短路"], answerText:"短路",
-       explanation:"Isc 就是把 a-b 端口短接后，流过短路线的电流。"},
-      {type:"fill", q:"如图，Us=12V、R1=R2=2Ω，a-b 短路电流 Isc = ____ A。", fig:"thev", answers:["6","6A"], answerText:"6 A",
-       explanation:"a-b 短接后 R2 被短路，Isc = Us/R1 = 12/2 = 6 A。"},
-      {type:"fill", q:"诺顿等效电阻 Rth 与同一网络的戴维南等效电阻 ____。", answers:["相等","相同"], answerText:"相等",
-       explanation:"诺顿电阻和戴维南电阻是同一个 Rth，都用“独立源置零后求入端电阻”的方法得到。"},
-      {type:"solve", q:"如图，Us=12V、R1=R2=2Ω，求 a-b 端口的诺顿等效电路（Isc 和 Rth）。", fig:"thev", answerText:"Isc=6A，Rth=1Ω",
-       explanation:"解：\n① 短路电流：Isc = Us/R1 = 12/2 = 6 A。\n② Rth = R1∥R2 = 2∥2 = 1 Ω。\n故等效为 6A 电流源与 1Ω 电阻并联。"},
-      {type:"solve", q:"如图，Us=12V、R1=R2=2Ω，求短路电流 Isc。", fig:"thev", answerText:"6 A",
-       explanation:"解：a-b 短接后，R2 被短路，电流只流经 R1：\nIsc = 12/2 = 6 A。"},
-      {type:"solve", q:"如图，Us=12V、R1=R2=2Ω，求诺顿等效电阻 Rth。", fig:"thev", answerText:"1 Ω",
-       explanation:"解：把 Us 短路，R1 与 R2 并联：Rth = 2∥2 = 1 Ω。"},
-      {type:"solve", q:"如图，Us=8V、R1=R2=4Ω，求诺顿等效电路。", fig:"thev", answerText:"Isc=2A，Rth=2Ω",
-       explanation:"解：\nIsc = 8/4 = 2 A，Rth = 4∥4 = 2 Ω。\n故为 2A 电流源并 2Ω 电阻。"}
-    ]
-  },
-  {
-    id:17, title:"电源等效变换", sub:"电压源与电流源的互换",
-    figs:{
-      trans:"<svg viewBox='0 0 340 160' xmlns='http://www.w3.org/2000/svg'><text x='12' y='34' font-size='13' fill='#333'>a</text><text x='12' y='124' font-size='13' fill='#333'>b</text><circle cx='30' cy='40' r='4' fill='#fff' stroke='#333' stroke-width='2'/><circle cx='30' cy='120' r='4' fill='#fff' stroke='#333' stroke-width='2'/><line x1='30' y1='40' x2='70' y2='40' stroke='#333' stroke-width='2'/><rect x='70' y='28' width='40' height='24' fill='#fff' stroke='#333' stroke-width='2'/><line x1='110' y1='40' x2='135' y2='40' stroke='#333' stroke-width='2'/><line x1='135' y1='40' x2='135' y2='65' stroke='#333' stroke-width='2'/><circle cx='135' cy='80' r='15' fill='#fff' stroke='#333' stroke-width='2'/><line x1='135' y1='95' x2='135' y2='120' stroke='#333' stroke-width='2'/><line x1='30' y1='120' x2='135' y2='120' stroke='#333' stroke-width='2'/><text x='135' y='75' text-anchor='middle' font-size='12' fill='#333'>+</text><text x='135' y='89' text-anchor='middle' font-size='12' fill='#333'>−</text><text x='90' y='22' text-anchor='middle' font-size='13' fill='#333'>R</text><text x='135' y='18' text-anchor='middle' font-size='13' fill='#333'>Us</text><text x='176' y='84' text-anchor='middle' font-size='18' fill='#333'>=</text><text x='192' y='34' font-size='13' fill='#333'>a</text><text x='192' y='124' font-size='13' fill='#333'>b</text><circle cx='210' cy='40' r='4' fill='#fff' stroke='#333' stroke-width='2'/><circle cx='210' cy='120' r='4' fill='#fff' stroke='#333' stroke-width='2'/><line x1='210' y1='40' x2='255' y2='40' stroke='#333' stroke-width='2'/><line x1='255' y1='40' x2='255' y2='65' stroke='#333' stroke-width='2'/><circle cx='255' cy='80' r='15' fill='#fff' stroke='#333' stroke-width='2'/><line x1='255' y1='95' x2='255' y2='120' stroke='#333' stroke-width='2'/><line x1='255' y1='88' x2='255' y2='72' stroke='#333' stroke-width='2'/><path d='M251 76 L255 70 L259 76 Z' fill='#333'/><text x='255' y='18' text-anchor='middle' font-size='13' fill='#333'>Is</text><line x1='255' y1='40' x2='300' y2='40' stroke='#333' stroke-width='2'/><line x1='300' y1='40' x2='300' y2='68' stroke='#333' stroke-width='2'/><rect x='289' y='68' width='22' height='24' fill='#fff' stroke='#333' stroke-width='2'/><line x1='300' y1='92' x2='300' y2='120' stroke='#333' stroke-width='2'/><line x1='210' y1='120' x2='300' y2='120' stroke='#333' stroke-width='2'/><text x='323' y='82' text-anchor='middle' font-size='13' fill='#333'>R</text></svg>"
-    },
-    questions:[
-      {type:"choice", q:"电压源 Us 与电阻 R 串联，可等效变换为？", options:["电流源 Is=Us/R 与 R 并联","电流源 Us 与 R 串联","电压源 Us/R 与 R 串联","电流源 Is=Us/R 与 R 串联"], answer:0,
-       explanation:"电压源串电阻 ↔ 电流源并电阻，其中 Is = Us/R，电阻 R 保持不变。"},
-      {type:"fill", q:"电压源 Us 串电阻 R 等效为电流源时，Is = ____。", answers:["Us/R","V/R","Us÷R"], answerText:"Us/R",
-       explanation:"Is = Us/R，这是电源等效变换的核心公式。"},
-      {type:"fill", q:"如图，Us=12V、R=4Ω，等效电流源 Is = ____ A。", fig:"trans", answers:["3","3A"], answerText:"3 A",
-       explanation:"Is = Us/R = 12/4 = 3 A。"},
-      {type:"fill", q:"电流源 Is 并电阻 R 等效为电压源时，Us = ____。", answers:["IsR","Is·R","Is*R"], answerText:"Is·R",
-       explanation:"Us = Is·R，方向由电流源方向决定。"},
-      {type:"solve", q:"如图，Us=12V、R=4Ω，将其等效变换为电流源（求 Is 和电阻）。", fig:"trans", answerText:"3A 电流源并 4Ω 电阻",
-       explanation:"解：Is = Us/R = 12/4 = 3 A，电阻仍为 4Ω。\n所以等效为 3A 电流源与 4Ω 电阻并联。"},
-      {type:"solve", q:"电流源 6A 与 3Ω 电阻并联，等效为电压源是多少？", answerText:"18V 串 3Ω",
-       explanation:"解：Us = Is·R = 6 × 3 = 18 V，电阻仍为 3Ω。\n等效为 18V 电压源与 3Ω 电阻串联。"},
-      {type:"solve", q:"电压源 20V 串 5Ω，等效为电流源是多少？", answerText:"4A 并 5Ω",
-       explanation:"解：Is = 20/5 = 4 A，并联 5Ω。"},
-      {type:"solve", q:"如图，Us=15V、R=3Ω，等效电流源 Is 是多少？", fig:"trans", answerText:"5 A",
-       explanation:"解：Is = 15/3 = 5 A。"}
-    ]
-  },
-  {
-    id:18, title:"电容元件", sub:"储能与伏安关系",
-    figs:{
-      cap:"<svg viewBox='0 0 200 110' xmlns='http://www.w3.org/2000/svg'><line x1='30' y1='55' x2='82' y2='55' stroke='#333' stroke-width='2'/><line x1='82' y1='42' x2='82' y2='68' stroke='#333' stroke-width='2'/><line x1='94' y1='42' x2='94' y2='68' stroke='#333' stroke-width='2'/><line x1='94' y1='55' x2='150' y2='55' stroke='#333' stroke-width='2'/><text x='75' y='36' text-anchor='middle' font-size='14' fill='#333'>+</text><text x='101' y='36' text-anchor='middle' font-size='14' fill='#333'>−</text><text x='88' y='86' text-anchor='middle' font-size='14' fill='#333'>C</text></svg>"
-    },
-    questions:[
-      {type:"choice", q:"电容元件的单位是？", options:["法拉（F）","亨利（H）","欧姆（Ω）","瓦特（W）"], answer:0,
-       explanation:"电容的单位是法拉（F），常用 μF（微法）、pF（皮法）。"},
-      {type:"fill", q:"电容 5μF、两端电压 10V，储存的电荷 q = ____ μC。", answers:["50","50μC"], answerText:"50 μC",
-       explanation:"q = C·v = 5 × 10 = 50 μC。"},
-      {type:"fill", q:"电容 2F、电压 6V，储存的能量是 ____ J。", answers:["36","36J"], answerText:"36 J",
-       explanation:"W = ½C·v² = ½ × 2 × 36 = 36 J。"},
-      {type:"fill", q:"电容的电流 i = C·(d____/dt)。", answers:["v","电压","u"], answerText:"v（电压）",
-       explanation:"电容的伏安关系：i = C·dv/dt，电流正比于电压的变化率。"},
-      {type:"solve", q:"电容 5μF、电压 10V，求储存的电荷。", answerText:"50 μC",
-       explanation:"解：q = C·v = 5×10⁻⁶ × 10 = 50×10⁻⁶ C = 50 μC。"},
-      {type:"solve", q:"电容 4μF、电压 5V，求储存的能量。", answerText:"50 μJ",
-       explanation:"解：W = ½C·v² = ½ × 4×10⁻⁶ × 25 = 50×10⁻⁶ J = 50 μJ。"},
-      {type:"solve", q:"为什么说电容“隔直”？用伏安关系解释。", answerText:"直流时 dv/dt=0，故 i=0",
-       explanation:"解：直流电压恒定，dv/dt = 0，所以 i = C·dv/dt = 0，电容对直流相当于开路，即“隔直”。"},
-      {type:"solve", q:"电容两端电压 20V 时储能 200μJ，求电容值。", answerText:"1 μF",
-       explanation:"解：W = ½C·v² → C = 2W/v² = 2×200×10⁻⁶ / 400 = 1×10⁻⁶ F = 1 μF。"}
-    ]
-  },
-  {
-    id:19, title:"电感元件", sub:"储能与伏安关系",
-    figs:{
+      cap:"<svg viewBox='0 0 200 110' xmlns='http://www.w3.org/2000/svg'><line x1='30' y1='55' x2='82' y2='55' stroke='#333' stroke-width='2'/><line x1='82' y1='42' x2='82' y2='68' stroke='#333' stroke-width='2'/><line x1='94' y1='42' x2='94' y2='68' stroke='#333' stroke-width='2'/><line x1='94' y1='55' x2='150' y2='55' stroke='#333' stroke-width='2'/><text x='75' y='36' text-anchor='middle' font-size='14' fill='#333'>+</text><text x='101' y='36' text-anchor='middle' font-size='14' fill='#333'>−</text><text x='88' y='86' text-anchor='middle' font-size='14' fill='#333'>C</text></svg>",
       ind:"<svg viewBox='0 0 200 110' xmlns='http://www.w3.org/2000/svg'><line x1='30' y1='55' x2='75' y2='55' stroke='#333' stroke-width='2'/><path d='M75 55 q5 -14 10 0 q5 14 10 0 q5 -14 10 0 q5 14 10 0' fill='none' stroke='#333' stroke-width='2'/><line x1='115' y1='55' x2='150' y2='55' stroke='#333' stroke-width='2'/><text x='95' y='86' text-anchor='middle' font-size='14' fill='#333'>L</text></svg>"
     },
     questions:[
-      {type:"choice", q:"电感元件的单位是？", options:["亨利（H）","法拉（F）","欧姆（Ω）","伏特（V）"], answer:0,
-       explanation:"电感的单位是亨利（H），常用 mH、μH。"},
-      {type:"fill", q:"电感 3H、电流 2A，储存的能量是 ____ J。", answers:["6","6J"], answerText:"6 J",
-       explanation:"W = ½L·i² = ½ × 3 × 4 = 6 J。"},
-      {type:"fill", q:"电感的电压 v = L·(d____/dt)。", answers:["i","电流"], answerText:"i（电流）",
-       explanation:"电感的伏安关系：v = L·di/dt，电压正比于电流的变化率。"},
-      {type:"fill", q:"电感 2H、电流变化率 5A/s，两端电压是 ____ V。", answers:["10","10V"], answerText:"10 V",
-       explanation:"v = L·di/dt = 2 × 5 = 10 V。"},
-      {type:"solve", q:"电感 0.5H、电流 4A，求储存的能量。", answerText:"4 J",
+      {type:"fill", q:"电容的伏安关系 i = C·(d____/dt)。", answers:["v","电压","u"], answerText:"v（电压）",
+       explanation:"电容伏安关系：i = C·dv/dt，电流正比于电压的变化率。"},
+      {type:"solve", q:"如图，电容 5μF、两端电压 10V，求储存的电荷。", fig:"cap", answerText:"50 μC",
+       explanation:"解：q = C·v = 5×10⁻⁶ × 10 = 50×10⁻⁶ C = 50 μC。"},
+      {type:"solve", q:"电容 4μF、电压 5V，求储存的能量。", answerText:"50 μJ",
+       explanation:"解：W = ½C·v² = ½ × 4×10⁻⁶ × 25 = 50×10⁻⁶ J = 50 μJ。"},
+      {type:"solve", q:"电容两端电压 20V 时储能 200μJ，求电容值。", answerText:"1 μF",
+       explanation:"解：W = ½C·v² → C = 2W/v² = 2×200×10⁻⁶ / 400 = 1×10⁻⁶ F = 1 μF。"},
+      {type:"fill", q:"电感的伏安关系 v = L·(d____/dt)。", answers:["i","电流"], answerText:"i（电流）",
+       explanation:"电感伏安关系：v = L·di/dt，电压正比于电流的变化率。"},
+      {type:"solve", q:"如图，电感 0.5H、电流 4A，求储存的能量。", fig:"ind", answerText:"4 J",
        explanation:"解：W = ½L·i² = ½ × 0.5 × 16 = 4 J。"},
       {type:"solve", q:"电感 2H，电流在 2s 内从 0 均匀增到 4A，求感应电压。", answerText:"4 V",
        explanation:"解：v = L·di/dt = 2 × (4/2) = 4 V。"},
-      {type:"solve", q:"为什么说电感“通直”？用伏安关系解释。", answerText:"直流时 di/dt=0，故 v=0",
-       explanation:"解：直流电流恒定，di/dt = 0，所以 v = L·di/dt = 0，电感对直流相当于短路，即“通直”。"},
-      {type:"solve", q:"电感 1H 两端加恒定电压 5V，电流将如何变化？", answerText:"匀速增大，di/dt=5A/s",
-       explanation:"解：v = L·di/dt 恒定 → di/dt = v/L = 5 A/s，电流随时间匀速增大。"}
+      {type:"solve", q:"为什么电容“隔直”、电感“通直”？用伏安关系解释。", answerText:"电容直流时 dv/dt=0 故 i=0 开路；电感直流时 di/dt=0 故 v=0 短路",
+       explanation:"解：直流电压恒定 → dv/dt=0 → i = C·dv/dt = 0，电容对直流相当于开路（隔直）；\n直流电流恒定 → di/dt=0 → v = L·di/dt = 0，电感对直流相当于短路（通直）。"}
     ]
   },
   {
-    id:20, title:"直流稳态分析", sub:"电容开路、电感短路",
-    figs:{
-      dc:"<svg viewBox='0 0 320 160' xmlns='http://www.w3.org/2000/svg'><line x1='45' y1='30' x2='45' y2='65' stroke='#333' stroke-width='2'/><circle cx='45' cy='80' r='15' fill='#fff' stroke='#333' stroke-width='2'/><line x1='45' y1='95' x2='45' y2='130' stroke='#333' stroke-width='2'/><text x='45' y='75' text-anchor='middle' font-size='12' fill='#333'>+</text><text x='45' y='89' text-anchor='middle' font-size='12' fill='#333'>−</text><text x='14' y='84' text-anchor='middle' font-size='13' fill='#333'>Us</text><line x1='45' y1='30' x2='80' y2='30' stroke='#333' stroke-width='2'/><rect x='80' y='18' width='46' height='24' fill='#fff' stroke='#333' stroke-width='2'/><line x1='126' y1='30' x2='160' y2='30' stroke='#333' stroke-width='2'/><text x='103' y='12' text-anchor='middle' font-size='13' fill='#333'>R1</text><line x1='160' y1='30' x2='215' y2='30' stroke='#333' stroke-width='2'/><line x1='160' y1='30' x2='160' y2='62' stroke='#333' stroke-width='2'/><rect x='148' y='62' width='24' height='40' fill='#fff' stroke='#333' stroke-width='2'/><line x1='160' y1='102' x2='160' y2='130' stroke='#333' stroke-width='2'/><text x='126' y='84' text-anchor='middle' font-size='13' fill='#333'>R2</text><line x1='215' y1='30' x2='215' y2='66' stroke='#333' stroke-width='2'/><line x1='203' y1='66' x2='227' y2='66' stroke='#333' stroke-width='2'/><line x1='203' y1='74' x2='227' y2='74' stroke='#333' stroke-width='2'/><line x1='215' y1='74' x2='215' y2='130' stroke='#333' stroke-width='2'/><text x='247' y='76' text-anchor='middle' font-size='13' fill='#333'>C</text><line x1='160' y1='130' x2='215' y2='130' stroke='#333' stroke-width='2'/><line x1='160' y1='130' x2='45' y2='130' stroke='#333' stroke-width='2'/></svg>"
-    },
-    questions:[
-      {type:"choice", q:"直流稳态时，电容元件相当于？", options:["开路","短路","电阻","电源"], answer:0,
-       explanation:"直流稳态时电容电压不变，i = C·dv/dt = 0，相当于开路。"},
-      {type:"fill", q:"直流稳态时，流过电容的电流等于 ____ A。", answers:["0","零"], answerText:"0",
-       explanation:"稳态时电容电压恒定，电流为 0。"},
-      {type:"fill", q:"如图，Us=12V、R1=R2=2Ω，稳态时电容两端电压 = ____ V。", fig:"dc", answers:["6","6V"], answerText:"6 V",
-       explanation:"稳态时 C 开路，电容电压等于 R2 的分压：\nUc = 12 × 2/(2+2) = 6 V。"},
-      {type:"fill", q:"直流稳态时，电感元件相当于 ____。", answers:["短路"], answerText:"短路",
-       explanation:"稳态时电感电流不变，v = L·di/dt = 0，相当于短路。"},
-      {type:"solve", q:"如图，Us=12V、R1=R2=2Ω，求稳态时电容的电压和电流。", fig:"dc", answerText:"电压 6V，电流 0A",
-       explanation:"解：\n稳态时 C 开路，所以电容电流 = 0。\n电容电压 = R2 分压 = 12×2/4 = 6 V。"},
-      {type:"solve", q:"如图，Us=12V、R1=R2=2Ω，稳态时求流过 R1 的电流。", fig:"dc", answerText:"3 A",
-       explanation:"解：稳态时 C 开路，只有 R1、R2 串联：\nI = Us/(R1+R2) = 12/4 = 3 A。"},
-      {type:"solve", q:"说明直流稳态下“电容开路、电感短路”的道理。", answerText:"电容 i=C·dv/dt=0 开路；电感 v=L·di/dt=0 短路",
-       explanation:"解：稳态时电容电压不再变化，i = C·dv/dt = 0，故开路；\n电感电流不再变化，v = L·di/dt = 0，故短路。"},
-      {type:"solve", q:"如图，Us=10V、R1=2Ω、R2=8Ω，求稳态时电容两端电压。", fig:"dc", answerText:"8 V",
-       explanation:"解：稳态时 C 开路，Uc = 10 × 8/(2+8) = 8 V。"}
-    ]
-  }
-);
-
-window.DAYS = window.DAYS || [];
-window.DAYS.push(
-  {
-    id:21, title:"RC 一阶电路·充电", sub:"时间常数与充电曲线",
-    figs:{
-      rccharge:"<svg viewBox='0 0 300 120' xmlns='http://www.w3.org/2000/svg'><line x1='50' y1='40' x2='50' y2='55' stroke='#333' stroke-width='2'/><circle cx='50' cy='70' r='15' fill='#fff' stroke='#333' stroke-width='2'/><line x1='50' y1='85' x2='50' y2='100' stroke='#333' stroke-width='2'/><text x='50' y='65' text-anchor='middle' font-size='12' fill='#333'>+</text><text x='50' y='79' text-anchor='middle' font-size='12' fill='#333'>−</text><text x='18' y='74' text-anchor='middle' font-size='13' fill='#333'>Us</text><line x1='50' y1='40' x2='90' y2='40' stroke='#333' stroke-width='2'/><rect x='90' y='28' width='50' height='24' fill='#fff' stroke='#333' stroke-width='2'/><line x1='140' y1='40' x2='250' y2='40' stroke='#333' stroke-width='2'/><text x='115' y='22' text-anchor='middle' font-size='13' fill='#333'>R</text><line x1='250' y1='40' x2='250' y2='66' stroke='#333' stroke-width='2'/><line x1='238' y1='66' x2='262' y2='66' stroke='#333' stroke-width='2'/><line x1='238' y1='74' x2='262' y2='74' stroke='#333' stroke-width='2'/><line x1='250' y1='74' x2='250' y2='100' stroke='#333' stroke-width='2'/><text x='280' y='74' text-anchor='middle' font-size='13' fill='#333'>C</text><line x1='50' y1='100' x2='250' y2='100' stroke='#333' stroke-width='2'/><path d='M140 94 L149 100 L140 106 Z' fill='#333'/><text x='126' y='90' text-anchor='middle' font-size='13' fill='#333'>i</text></svg>"
-    },
-    questions:[
-      {type:"choice", q:"RC 电路的时间常数 τ 等于？", options:["R·C","L/R","R/C","1/(RC)"], answer:0,
-       explanation:"RC 电路时间常数 τ = R × C（单位：秒）。"},
-      {type:"fill", q:"如图（Us-R-C 串联充电），R = 10kΩ、C = 100μF，时间常数 τ = ____ s。", fig:"rccharge", answers:["1","1s"], answerText:"1 s",
-       explanation:"τ = RC = 10×10³ × 100×10⁻⁶ = 1 s。"},
-      {type:"fill", q:"经过一个时间常数 τ 后，电容电压充到稳态值的约 ____%。", answers:["63.2","63.2%","63"], answerText:"63.2%",
-       explanation:"t = τ 时，v = V(1 − e^(−1)) ≈ V × 0.632，即充到约 63.2%。"},
-      {type:"fill", q:"电容充电时，其电压按 ____ 规律上升。", answers:["指数"], answerText:"指数",
-       explanation:"电容充电时电压按指数规律上升：v(t) = V(1 − e^(−t/τ))。"},
-      {type:"solve", q:"如图，电容初始电压为 0，通过电阻接 10V 直流电源，稳态后电容电压是多少？", fig:"rccharge", answerText:"10 V",
-       explanation:"解：充分充电后，电容电压最终等于电源电压 10V。"},
-      {type:"solve", q:"一般认为经过几个 τ 后，充电基本完成？为什么？", answerText:"5τ",
-       explanation:"解：t = 5τ 时电压已达 99.3%，工程上认为过渡基本结束。"},
-      {type:"solve", q:"R = 2kΩ、C = 50μF，求时间常数 τ。", answerText:"0.1 s",
-       explanation:"解：τ = RC = 2000 × 50×10⁻⁶ = 0.1 s。"},
-      {type:"solve", q:"R = 100kΩ、C = 20μF，求时间常数 τ。", answerText:"2 s",
-       explanation:"解：τ = RC = 100×10³ × 20×10⁻⁶ = 2 s。"}
-    ]
-  },
-  {
-    id:22, title:"RC 一阶电路·放电", sub:"放电曲线与三要素",
+    id:18, title:"第6章·RC 零输入响应（放电）", sub:"放电曲线与时间常数",
     figs:{
       rcdisc:"<svg viewBox='0 0 300 120' xmlns='http://www.w3.org/2000/svg'><line x1='50' y1='40' x2='50' y2='58' stroke='#333' stroke-width='2'/><line x1='38' y1='58' x2='62' y2='58' stroke='#333' stroke-width='2'/><line x1='38' y1='66' x2='62' y2='66' stroke='#333' stroke-width='2'/><line x1='50' y1='66' x2='50' y2='100' stroke='#333' stroke-width='2'/><text x='50' y='34' text-anchor='middle' font-size='13' fill='#333'>+</text><text x='50' y='116' text-anchor='middle' font-size='13' fill='#333'>−</text><text x='18' y='72' text-anchor='middle' font-size='13' fill='#333'>C</text><line x1='50' y1='40' x2='90' y2='40' stroke='#333' stroke-width='2'/><rect x='90' y='28' width='50' height='24' fill='#fff' stroke='#333' stroke-width='2'/><line x1='140' y1='40' x2='250' y2='40' stroke='#333' stroke-width='2'/><text x='115' y='22' text-anchor='middle' font-size='13' fill='#333'>R</text><line x1='250' y1='40' x2='250' y2='100' stroke='#333' stroke-width='2'/><line x1='50' y1='100' x2='250' y2='100' stroke='#333' stroke-width='2'/><path d='M140 34 L149 40 L140 46 Z' fill='#333'/><text x='126' y='30' text-anchor='middle' font-size='13' fill='#333'>i</text></svg>"
     },
     questions:[
-      {type:"choice", q:"电容放电时，其电压按什么规律变化？", options:["指数衰减","指数上升","线性下降","保持不变"], answer:0,
-       explanation:"电容放电时电压按指数规律衰减：v(t) = V₀·e^(−t/τ)。"},
-      {type:"fill", q:"如图（已充电电容对 R 放电），电容初始电压 10V，经过一个 τ 的时间放电，电压约降到 ____ V。", fig:"rcdisc", answers:["3.68","3.7","3.68V"], answerText:"≈3.68 V",
+      {type:"fill", q:"如图，已充电电容对 R 放电，电压按 ____ 规律衰减。", fig:"rcdisc", answers:["指数"], answerText:"指数",
+       explanation:"电容放电电压按指数规律衰减：v(t) = V₀·e^(−t/τ)。"},
+      {type:"fill", q:"电容 2μF、初始电压 5V，通过 1MΩ 电阻放电，时间常数 τ = ____ s。", answers:["2","2s"], answerText:"2 s",
+       explanation:"τ = RC = 1×10⁶ × 2×10⁻⁶ = 2 s。"},
+      {type:"fill", q:"如图，电容初始电压 10V，经一个 τ 放电，电压约降到 ____ V。", fig:"rcdisc", answers:["3.68","3.7","3.68V"], answerText:"≈3.68 V",
        explanation:"v = 10 × e^(−1) ≈ 10 × 0.368 = 3.68 V。"},
       {type:"fill", q:"经过 5τ 放电后，电容电压约为初始值的 ____%。", answers:["0.7","0.7%","0.67"], answerText:"0.7%",
-       explanation:"e^(−5) ≈ 0.0067，即约 0.7%，可认为已放完。"},
-      {type:"fill", q:"电容 2μF、初始电压 5V，通过 1MΩ 电阻放电，时间常数是 ____ s。", answers:["2","2s"], answerText:"2 s",
-       explanation:"τ = RC = 1×10⁶ × 2×10⁻⁶ = 2 s。"},
+       explanation:"e^(−5) ≈ 0.0067，即约 0.7%，工程上认为已放完。"},
+      {type:"solve", q:"如图，电容对 R 放电，τ = 1s、初始电压 100V，求 t = 1s 时的电压。", fig:"rcdisc", answerText:"≈36.8 V",
+       explanation:"解：v = 100 × e^(−1) ≈ 100×0.368 = 36.8 V。"},
+      {type:"solve", q:"零输入响应中，能量从哪里来、最终到哪里去？", answerText:"来自电容储存的电场能，最终在电阻上转化为热能",
+       explanation:"解：零输入响应没有外加电源，能量来自电容初始储存的电场能，放电过程中在电阻上消耗为热能。"},
       {type:"solve", q:"电容放电时，电流的方向与充电时相比是怎样的？", answerText:"相反",
        explanation:"解：放电时电流从电容正极流出，与充电时方向相反。"},
-      {type:"solve", q:"如图，电容对 R 放电，τ = 1s、初始电压 100V，求 t = 1s 时的电压。", fig:"rcdisc", answerText:"≈36.8 V",
-       explanation:"解：v = 100 × e^(−1) ≈ 36.8 V。"},
-      {type:"solve", q:"电容放电时，它储存的能量最终通过电阻转化为什么？", answerText:"热能",
-       explanation:"解：放电时电容的电场能通过电阻消耗，转化为热能。"},
-      {type:"solve", q:"一阶电路“三要素法”中的三要素是哪三个？", answerText:"初始值、稳态值、时间常数",
-       explanation:"解：三要素是初始值 f(0+)、稳态值 f(∞)、时间常数 τ。用它们可直接写出过渡过程的解。"}
+      {type:"solve", q:"写出零输入响应的通式，并说明 τ 的含义。", answerText:"v(t)=V₀·e^(−t/τ)；τ=RC，决定衰减快慢",
+       explanation:"解：零输入响应 v(t) = V₀·e^(−t/τ)，τ = RC 为时间常数。τ 越大衰减越慢，过渡过程越长。"}
     ]
   },
   {
-    id:23, title:"RL 一阶电路", sub:"电感电流的建立",
+    id:19, title:"第6章·RC 零状态响应（充电）", sub:"充电曲线",
+    figs:{
+      rccharge:"<svg viewBox='0 0 300 120' xmlns='http://www.w3.org/2000/svg'><line x1='50' y1='40' x2='50' y2='55' stroke='#333' stroke-width='2'/><circle cx='50' cy='70' r='15' fill='#fff' stroke='#333' stroke-width='2'/><line x1='50' y1='85' x2='50' y2='100' stroke='#333' stroke-width='2'/><text x='50' y='65' text-anchor='middle' font-size='12' fill='#333'>+</text><text x='50' y='79' text-anchor='middle' font-size='12' fill='#333'>−</text><text x='18' y='74' text-anchor='middle' font-size='13' fill='#333'>Us</text><line x1='50' y1='40' x2='90' y2='40' stroke='#333' stroke-width='2'/><rect x='90' y='28' width='50' height='24' fill='#fff' stroke='#333' stroke-width='2'/><line x1='140' y1='40' x2='250' y2='40' stroke='#333' stroke-width='2'/><text x='115' y='22' text-anchor='middle' font-size='13' fill='#333'>R</text><line x1='250' y1='40' x2='250' y2='66' stroke='#333' stroke-width='2'/><line x1='238' y1='66' x2='262' y2='66' stroke='#333' stroke-width='2'/><line x1='238' y1='74' x2='262' y2='74' stroke='#333' stroke-width='2'/><line x1='250' y1='74' x2='250' y2='100' stroke='#333' stroke-width='2'/><text x='280' y='74' text-anchor='middle' font-size='13' fill='#333'>C</text><line x1='50' y1='100' x2='250' y2='100' stroke='#333' stroke-width='2'/><path d='M140 94 L149 100 L140 106 Z' fill='#333'/><text x='126' y='90' text-anchor='middle' font-size='13' fill='#333'>i</text></svg>"
+    },
+    questions:[
+      {type:"fill", q:"如图，RC 串联接直流电源，电容初始电压为 0，电压按 ____ 规律上升。", fig:"rccharge", answers:["指数"], answerText:"指数",
+       explanation:"充电电压按指数上升：v(t) = V(1 − e^(−t/τ))。"},
+      {type:"fill", q:"如图，R = 10kΩ、C = 100μF，时间常数 τ = ____ s。", fig:"rccharge", answers:["1","1s"], answerText:"1 s",
+       explanation:"τ = RC = 10×10³ × 100×10⁻⁶ = 1 s。"},
+      {type:"fill", q:"经过一个时间常数 τ 后，电容电压充到稳态值的约 ____%。", answers:["63.2","63.2%","63"], answerText:"63.2%",
+       explanation:"t=τ 时 v = V(1−e^(−1)) ≈ V×0.632，即约 63.2%。"},
+      {type:"solve", q:"如图，电容初始电压 0，经电阻接 10V 直流电源，稳态后电容电压是多少？", fig:"rccharge", answerText:"10 V",
+       explanation:"解：充分充电后电容电压最终等于电源电压 10V。"},
+      {type:"solve", q:"R = 100kΩ、C = 20μF，求时间常数 τ。", answerText:"2 s",
+       explanation:"解：τ = RC = 100×10³ × 20×10⁻⁶ = 2 s。"},
+      {type:"solve", q:"一般认为经过几个 τ 后充电基本完成？为什么？", answerText:"5τ，电压已达 99.3%",
+       explanation:"解：t = 5τ 时电压达 1−e^(−5) ≈ 99.3%，工程上认为过渡基本结束。"},
+      {type:"solve", q:"充电过程中，电阻上的电流如何变化？", answerText:"从最大 V/R 按指数衰减到 0",
+       explanation:"解：充电电流 i(t) = (V/R)·e^(−t/τ)，开始瞬间最大，随时间指数衰减到 0。"},
+      {type:"solve", q:"写出零状态响应（充电）的电压表达式。", answerText:"v(t)=V(1−e^(−t/τ))",
+       explanation:"解：v(t) = V(1 − e^(−t/τ))，其中 V 为稳态值，τ = RC。"}
+    ]
+  },
+  {
+    id:20, title:"第6章·三要素法（全响应）", sub:"初始值、稳态值、时间常数",
+    figs:{},
+    questions:[
+      {type:"fill", q:"一阶电路“三要素法”的三要素是 ____、____、____。", answers:["初始值 稳态值 时间常数"], answerText:"初始值、稳态值、时间常数",
+       explanation:"三要素：初始值 f(0+)、稳态值 f(∞)、时间常数 τ。用它们可直接写出过渡过程解。"},
+      {type:"fill", q:"三要素公式 f(t) = f(∞) + [f(0+) − f(∞)]·e^(−t/τ)。", answers:["f(0+)","f(0＋)"], answerText:"f(0+)",
+       explanation:"标准三要素公式：f(t) = f(∞) + [f(0+) − f(∞)]·e^(−t/τ)。"},
+      {type:"fill", q:"换路瞬间，电容电压和电感电流都不能 ____。", answers:["突变","跳变"], answerText:"突变",
+       explanation:"换路定则：uc(0+)=uc(0−)，iL(0+)=iL(0−)，即电容电压和电感电流不能突变。"},
+      {type:"solve", q:"写出换路定则的内容。", answerText:"uc(0+)=uc(0−)，iL(0+)=iL(0−)",
+       explanation:"解：换路瞬间（t=0），电容电压保持不变 uc(0+)=uc(0−)，电感电流保持不变 iL(0+)=iL(0−)。"},
+      {type:"solve", q:"RC 串联接 Us=10V，R=10kΩ、C=100μF，电容初始电压 uc(0−)=2V，t=0 合上开关接通电源。求 uc(t) 的表达式。", answerText:"uc(t)=10−8e^(−t) V",
+       explanation:"解：\nτ = RC = 10×10³×100×10⁻⁶ = 1s。\nuc(0+)=uc(0−)=2V，uc(∞)=10V。\n三要素公式：uc(t)=10+(2−10)e^(−t)=10−8e^(−t) V。"},
+      {type:"solve", q:"接上题（uc(t)=10−8e^(−t)），求 t=1s 时的电容电压。", answerText:"≈7.06 V",
+       explanation:"解：uc(1)=10−8e^(−1)=10−8×0.368≈7.06 V。"},
+      {type:"solve", q:"一阶电路的响应可以分解为哪两部分？分别由什么决定？", answerText:"稳态（强制）响应 + 暂态（自由）响应",
+       explanation:"解：响应 = 稳态响应（由外加激励决定，f(∞)）+ 暂态响应（由初始储能决定，随时间按 e^(−t/τ) 衰减到 0）。"},
+      {type:"solve", q:"RC 电路初始电压 0，接 10V 电源，R=10kΩ、C=100μF，求 t=1s 时的电压。", answerText:"≈6.32 V",
+       explanation:"解：τ=1s，uc(t)=10(1−e^(−t))。\nuc(1)=10(1−e^(−1))=10×0.632≈6.32 V。"}
+    ]
+  },
+  {
+    id:21, title:"第6章·RL 一阶电路", sub:"电感电流的建立",
     figs:{
       rl:"<svg viewBox='0 0 300 120' xmlns='http://www.w3.org/2000/svg'><line x1='50' y1='40' x2='50' y2='55' stroke='#333' stroke-width='2'/><circle cx='50' cy='70' r='15' fill='#fff' stroke='#333' stroke-width='2'/><line x1='50' y1='85' x2='50' y2='100' stroke='#333' stroke-width='2'/><text x='50' y='65' text-anchor='middle' font-size='12' fill='#333'>+</text><text x='50' y='79' text-anchor='middle' font-size='12' fill='#333'>−</text><text x='18' y='74' text-anchor='middle' font-size='13' fill='#333'>Us</text><line x1='50' y1='40' x2='90' y2='40' stroke='#333' stroke-width='2'/><rect x='90' y='28' width='50' height='24' fill='#fff' stroke='#333' stroke-width='2'/><line x1='140' y1='40' x2='250' y2='40' stroke='#333' stroke-width='2'/><text x='115' y='22' text-anchor='middle' font-size='13' fill='#333'>R</text><line x1='250' y1='40' x2='250' y2='56' stroke='#333' stroke-width='2'/><path d='M250 56 q-9 6 0 12 q9 6 0 12 q-9 6 0 12' fill='none' stroke='#333' stroke-width='2'/><line x1='250' y1='92' x2='250' y2='100' stroke='#333' stroke-width='2'/><text x='278' y='74' text-anchor='middle' font-size='13' fill='#333'>L</text><line x1='50' y1='100' x2='250' y2='100' stroke='#333' stroke-width='2'/><path d='M140 94 L149 100 L140 106 Z' fill='#333'/><text x='126' y='90' text-anchor='middle' font-size='13' fill='#333'>i</text></svg>"
     },
     questions:[
-      {type:"choice", q:"RL 电路的时间常数 τ 等于？", options:["L/R","R·C","R/L","L·R"], answer:0,
+      {type:"fill", q:"RL 电路的时间常数 τ = ____（用 L、R 表示）。", answers:["L/R","L÷R"], answerText:"L/R",
        explanation:"RL 电路时间常数 τ = L/R（单位：秒）。"},
       {type:"fill", q:"L = 2H、R = 4Ω，时间常数 τ = ____ s。", answers:["0.5","0.5s"], answerText:"0.5 s",
        explanation:"τ = L/R = 2/4 = 0.5 s。"},
-      {type:"fill", q:"L = 1H、R = 2Ω，时间常数 τ = ____ s。", answers:["0.5","0.5s"], answerText:"0.5 s",
-       explanation:"τ = L/R = 1/2 = 0.5 s。"},
       {type:"fill", q:"RL 电路接通直流电源时，电感电流按 ____ 规律上升。", answers:["指数"], answerText:"指数",
-       explanation:"电感电流按指数规律上升：i(t) = (V/R)(1 − e^(−t/τ))。"},
+       explanation:"电感电流按指数上升：i(t) = (V/R)(1 − e^(−t/τ))。"},
       {type:"solve", q:"如图（Us-R-L 串联），电感通过 10Ω 电阻接 10V 直流电源，稳态后电流是多少？", fig:"rl", answerText:"1 A",
        explanation:"解：稳态后电感相当于短路，I = V/R = 10/10 = 1 A。"},
       {type:"solve", q:"如图，10V 直流电源串联 10Ω 电阻和一个电感，稳态后电感两端电压是多少？", fig:"rl", answerText:"0 V",
-       explanation:"解：稳态后电感短路，电压为 0V。"},
+       explanation:"解：稳态后电感相当于短路，两端电压为 0V。"},
       {type:"solve", q:"L = 0.2H、R = 10Ω，求时间常数 τ。", answerText:"0.02 s",
        explanation:"解：τ = L/R = 0.2/10 = 0.02 s。"},
       {type:"solve", q:"RL 电路中，电感的电流能否突变？为什么？", answerText:"不能",
-       explanation:"解：不能。电感电流突变需要无穷大电压，实际做不到。这与电容电压不能突变对应。"}
-    ]
-  },
-  {
-    id:24, title:"正弦交流量", sub:"周期、频率、有效值",
-    questions:[
-      {type:"choice", q:"我国市电（工频）的频率是？", options:["50Hz","60Hz","100Hz","25Hz"], answer:0,
-       explanation:"我国电网频率是 50Hz。"},
-      {type:"fill", q:"频率 50Hz 的正弦量，周期是 ____ s。", answers:["0.02","0.02s"], answerText:"0.02 s",
-       explanation:"T = 1/f = 1/50 = 0.02 s。"},
-      {type:"fill", q:"正弦电压最大值 311V，其有效值约为 ____ V。", answers:["220","220V"], answerText:"≈220 V",
-       explanation:"Vrms = 311/√2 ≈ 220 V，这就是我们常说的 220V 市电。"},
-      {type:"fill", q:"周期为 0.01s 的正弦量，频率是 ____ Hz。", answers:["100","100Hz"], answerText:"100 Hz",
-       explanation:"f = 1/T = 1/0.01 = 100 Hz。"},
-      {type:"solve", q:"角频率 ω = 2πf，当 f = 50Hz 时，求 ω。", answerText:"≈314 rad/s",
-       explanation:"解：ω = 2π × 50 ≈ 314 rad/s。"},
-      {type:"solve", q:"正弦量的三要素是哪三个？", answerText:"幅值、频率、初相位",
-       explanation:"解：正弦量由幅值（或有效值）、频率（或角频率）、初相位三要素确定。"},
-      {type:"solve", q:"正弦电压最大值 156V，求其有效值。", answerText:"≈110 V",
-       explanation:"解：Vrms = 156/√2 ≈ 110 V。"},
-      {type:"solve", q:"交流电压表、电流表上显示的数值通常是哪个值？", answerText:"有效值",
-       explanation:"解：交流电表显示的是有效值（如 220V、5A 都是有效值）。"}
-    ]
-  },
-  {
-    id:25, title:"相量与阻抗", sub:"复数表示",
-    questions:[
-      {type:"choice", q:"纯电容电路中，电流与电压的相位关系是？", options:["电流超前电压 90°","电流滞后电压 90°","同相","反相"], answer:0,
-       explanation:"纯电容中电流超前电压 90°（“电容超前”）。"},
-      {type:"fill", q:"纯电感电路中，电流 ____ 电压 90°。", answers:["滞后"], answerText:"滞后",
-       explanation:"纯电感中电流滞后电压 90°（“电感滞后”）。"},
-      {type:"fill", q:"C = 100μF、f = 50Hz，容抗 X_C ≈ ____ Ω。", answers:["31.8","31.8Ω","31.83"], answerText:"≈31.8 Ω",
-       explanation:"X_C = 1/(2πfC) = 1/(2π×50×100×10⁻⁶) ≈ 31.8 Ω。"},
-      {type:"fill", q:"L = 0.1H、f = 50Hz，感抗 X_L ≈ ____ Ω。", answers:["31.4","31.4Ω"], answerText:"≈31.4 Ω",
-       explanation:"X_L = 2πfL = 2π×50×0.1 ≈ 31.4 Ω。"},
-      {type:"solve", q:"写出电容的容抗公式（用角频率 ω 表示）。", answerText:"X_C = 1/(ωC)",
-       explanation:"解：容抗 X_C = 1/(ωC)，单位欧姆。频率越高，容抗越小。"},
-      {type:"solve", q:"写出电感的感抗公式（用角频率 ω 表示）。", answerText:"X_L = ωL",
-       explanation:"解：感抗 X_L = ωL，单位欧姆。频率越高，感抗越大。"},
-      {type:"solve", q:"L = 0.2H、f = 50Hz，求感抗 X_L。", answerText:"≈62.8 Ω",
-       explanation:"解：X_L = 2πfL = 2π×50×0.2 ≈ 62.8 Ω。"},
-      {type:"solve", q:"电阻的阻抗 Z_R 等于多少？", answerText:"R",
-       explanation:"解：电阻的阻抗就是它本身的阻值 R。"}
+       explanation:"解：不能。电感电流突变需要无穷大电压，实际做不到（对应换路定则 iL(0+)=iL(0−)）。"},
+      {type:"solve", q:"用三要素法求：RL 串联接 12V 电源，R=4Ω、L=2H，电感初始电流 0，求 i(t)。", answerText:"i(t)=3(1−e^(−2t)) A",
+       explanation:"解：\nτ = L/R = 2/4 = 0.5s，1/τ = 2。\ni(0+)=0，i(∞)=12/4=3A。\ni(t)=3+(0−3)e^(−t/0.5)=3(1−e^(−2t)) A。"}
     ]
   }
 );
@@ -825,9 +736,72 @@ window.DAYS.push(
 window.DAYS = window.DAYS || [];
 window.DAYS.push(
   {
-    id:26, title:"RLC 与谐振", sub:"串联谐振",
+    id:22, title:"第8章·正弦量与相量", sub:"幅值、频率、初相位、阻抗",
     questions:[
-      {type:"choice", q:"串联谐振时，电路的阻抗？", options:["最小（等于 R）","最大","无穷大","为零"], answer:0,
+      {type:"fill", q:"我国市电（工频）频率是 50Hz，周期 T = ____ s。", answers:["0.02","0.02s"], answerText:"0.02 s",
+       explanation:"T = 1/f = 1/50 = 0.02 s。"},
+      {type:"fill", q:"正弦电压最大值 311V，其有效值约为 ____ V。", answers:["220","220V"], answerText:"≈220 V",
+       explanation:"Vrms = 311/√2 ≈ 220 V，即我们常说的 220V 市电。"},
+      {type:"solve", q:"角频率 ω = 2πf，当 f = 50Hz 时求 ω。", answerText:"≈314 rad/s",
+       explanation:"解：ω = 2π×50 ≈ 314 rad/s。"},
+      {type:"fill", q:"正弦量的三要素是 ____、____、____。", answers:["幅值 频率 初相位"], answerText:"幅值、频率、初相位",
+       explanation:"正弦量由幅值（或有效值）、频率（或角频率）、初相位三要素确定。"},
+      {type:"fill", q:"纯电感电路中，电流 ____ 电压 90°（填“超前”或“滞后”）。", answers:["滞后"], answerText:"滞后",
+       explanation:"纯电感中电流滞后电压 90°（“电感滞后”）。"},
+      {type:"fill", q:"纯电容电路中，电流 ____ 电压 90°（填“超前”或“滞后”）。", answers:["超前"], answerText:"超前",
+       explanation:"纯电容中电流超前电压 90°（“电容超前”）。"},
+      {type:"solve", q:"L = 0.1H、f = 50Hz，求感抗 X_L。", answerText:"≈31.4 Ω",
+       explanation:"解：X_L = 2πfL = 2π×50×0.1 ≈ 31.4 Ω。"},
+      {type:"solve", q:"C = 100μF、f = 50Hz，求容抗 X_C。", answerText:"≈31.8 Ω",
+       explanation:"解：X_C = 1/(2πfC) = 1/(2π×50×100×10⁻⁶) ≈ 31.8 Ω。"}
+    ]
+  },
+  {
+    id:23, title:"第9章·正弦稳态阻抗计算", sub:"RLC 串并联的阻抗",
+    questions:[
+      {type:"fill", q:"R = 3Ω 与 X_L = 4Ω 串联，阻抗模 |Z| = ____ Ω。", answers:["5","5Ω"], answerText:"5 Ω",
+       explanation:"|Z| = √(R² + X_L²) = √(3²+4²) = √25 = 5 Ω。"},
+      {type:"solve", q:"R = 6Ω 与 X_C = 8Ω 串联，求阻抗模 |Z|。", answerText:"10 Ω",
+       explanation:"解：|Z| = √(R² + X_C²) = √(6²+8²) = √100 = 10 Ω。"},
+      {type:"solve", q:"RLC 串联，R = 8Ω、X_L = 14Ω、X_C = 8Ω，求阻抗模 |Z|。", answerText:"10 Ω",
+       explanation:"解：总电抗 X = X_L − X_C = 14−8 = 6Ω。\n|Z| = √(R²+X²) = √(8²+6²) = √100 = 10 Ω。"},
+      {type:"fill", q:"RLC 串联总阻抗 Z = R + j(____ − ____)。", answers:["XL XC","X_L X_C","XL,XC"], answerText:"X_L − X_C",
+       explanation:"串联总阻抗 Z = R + j(X_L − X_C)，虚部是感抗与容抗之差。"},
+      {type:"solve", q:"写出阻抗角 φ 的表达式（用 R 和电抗 X 表示）。", answerText:"φ = arctan(X/R)",
+       explanation:"解：阻抗角 φ = arctan(X/R)，其中 X = X_L − X_C。感性时 φ>0，容性时 φ<0。"},
+      {type:"solve", q:"R = 4Ω、X = 3Ω（感性）串联，加有效值 100V 的正弦电压，求电流有效值。", answerText:"20 A",
+       explanation:"解：|Z| = √(4²+3²) = 5Ω，I = V/|Z| = 100/5 = 20 A。"},
+      {type:"solve", q:"纯电阻电路中，电压与电流的相位关系是？", answerText:"同相",
+       explanation:"解：纯电阻电路电压与电流同相，φ=0，功率因数为 1。"},
+      {type:"solve", q:"RLC 串联中若 X_L = X_C，电路整体呈什么性质？此时处于什么状态？", answerText:"纯电阻性，发生串联谐振",
+       explanation:"解：X_L = X_C 时总电抗为零，电路呈纯电阻性，这正是串联谐振的条件。"}
+    ]
+  },
+  {
+    id:24, title:"第9章·正弦稳态功率", sub:"有功、无功、视在、功率因数",
+    questions:[
+      {type:"fill", q:"有功功率的单位是 ____（符号）。", answers:["瓦特","W","瓦"], answerText:"瓦特（W）",
+       explanation:"有功功率单位是瓦特（W），是真正做功的部分。"},
+      {type:"fill", q:"视在功率的单位是 ____。", answers:["伏安","VA"], answerText:"伏安（VA）",
+       explanation:"视在功率单位是伏安（VA），S = V·I。"},
+      {type:"fill", q:"无功功率的单位是 ____。", answers:["乏","var"], answerText:"乏（var）",
+       explanation:"无功功率单位是乏（var），在电源与储能元件间来回交换、不做功。"},
+      {type:"fill", q:"电压有效值 220V、电流有效值 5A、cosφ = 0.8，有功功率是 ____ W。", answers:["880","880W"], answerText:"880 W",
+       explanation:"P = V·I·cosφ = 220×5×0.8 = 880 W。"},
+      {type:"solve", q:"电压有效值 220V、电流有效值 5A，求视在功率 S。", answerText:"1100 VA",
+       explanation:"解：S = V·I = 220×5 = 1100 VA。"},
+      {type:"solve", q:"有功功率 P = 1200W、cosφ = 0.6，求视在功率 S。", answerText:"2000 VA",
+       explanation:"解：S = P/cosφ = 1200/0.6 = 2000 VA。"},
+      {type:"solve", q:"功率因数 cosφ 中的 φ 是指什么？", answerText:"电压与电流的相位差",
+       explanation:"解：φ 是电压与电流的相位差，cosφ 称为功率因数。"},
+      {type:"solve", q:"有功功率 P = 800W、电压 220V、cosφ = 0.8，求电流。", answerText:"≈4.55 A",
+       explanation:"解：P = V·I·cosφ → I = P/(V·cosφ) = 800/(220×0.8) ≈ 4.55 A。"}
+    ]
+  },
+  {
+    id:25, title:"第9章·串联谐振", sub:"谐振条件与频率",
+    questions:[
+      {type:"fill", q:"串联谐振时，电路的阻抗 ____（填“最小”或“最大”）。", answers:["最小"], answerText:"最小",
        explanation:"谐振时感抗与容抗相互抵消，阻抗最小，等于电阻 R。"},
       {type:"fill", q:"L = 0.1H、C = 10μF，谐振角频率 ω₀ = ____ rad/s。", answers:["1000","1000rad/s"], answerText:"1000 rad/s",
        explanation:"ω₀ = 1/√(LC) = 1/√(0.1×10×10⁻⁶) = 1/√(10⁻⁶) = 1000 rad/s。"},
@@ -835,90 +809,111 @@ window.DAYS.push(
        explanation:"谐振条件就是感抗等于容抗：X_L = X_C。"},
       {type:"fill", q:"L = 0.1H、C = 10μF，谐振频率 f₀ ≈ ____ Hz。", answers:["159","159Hz","159.2"], answerText:"≈159 Hz",
        explanation:"f₀ = 1/(2π√(LC)) = 1/(2π×0.001) ≈ 159 Hz。"},
-      {type:"solve", q:"写出串联谐振的条件，并由此推导谐振角频率 ω₀。", answerText:"ω₀ = 1/√(LC)",
+      {type:"solve", q:"写出串联谐振的条件，并由此推导谐振角频率 ω₀。", answerText:"X_L=X_C，ω₀=1/√(LC)",
        explanation:"解：谐振条件 X_L = X_C，即 ωL = 1/(ωC)。\n两边乘 ω：ω²LC = 1，解得 ω₀ = 1/√(LC)。"},
       {type:"solve", q:"串联谐振时，电路整体呈什么性质？", answerText:"纯电阻性",
        explanation:"解：谐振时电抗部分（X_L 与 X_C）相互抵消，电路呈纯电阻性。"},
       {type:"solve", q:"串联谐振时，电流与电压的相位关系是？", answerText:"同相",
        explanation:"解：呈纯电阻性，电压与电流同相。"},
-      {type:"solve", q:"串联谐振时，电路中的电流是最大还是最小？为什么？", answerText:"最大",
-       explanation:"解：最大。谐振时阻抗最小（等于 R），所以在同样电压下电流最大。"}
+      {type:"solve", q:"串联谐振时，电路中的电流是最大还是最小？为什么？", answerText:"最大，因阻抗最小（等于 R）",
+       explanation:"解：最大。谐振时阻抗最小（等于 R），同样电压下电流最大。"}
     ]
   },
   {
-    id:27, title:"交流功率", sub:"有功、无功、视在",
+    id:26, title:"第9章·品质因数与通频带", sub:"Q 值与选择性",
     questions:[
-      {type:"choice", q:"有功功率的单位是？", options:["瓦特（W）","乏（var）","伏安（VA）","焦耳"], answer:0,
-       explanation:"有功功率单位是瓦特（W），是真正做功的部分。"},
-      {type:"fill", q:"视在功率的单位是 ____。", answers:["伏安","VA","伏安(VA)"], answerText:"伏安（VA）",
-       explanation:"视在功率单位是伏安（VA），S = V·I。"},
-      {type:"fill", q:"无功功率的单位是 ____。", answers:["乏","var"], answerText:"乏（var）",
-       explanation:"无功功率单位是乏（var），它在电源与储能元件间来回交换，不做功。"},
-      {type:"fill", q:"电压有效值 220V、电流有效值 5A、cosφ = 0.8，有功功率是 ____ W。", answers:["880","880W"], answerText:"880 W",
-       explanation:"P = V·I·cosφ = 220 × 5 × 0.8 = 880 W。"},
-      {type:"solve", q:"电压有效值 220V、电流有效值 5A，求视在功率 S。", answerText:"1100 VA",
-       explanation:"解：S = V·I = 220 × 5 = 1100 VA。"},
-      {type:"solve", q:"有功功率 P = 1200W、cosφ = 0.6，求视在功率 S。", answerText:"2000 VA",
-       explanation:"解：S = P/cosφ = 1200/0.6 = 2000 VA。"},
-      {type:"solve", q:"功率因数 cosφ 中的 φ 是指什么？", answerText:"电压与电流的相位差",
-       explanation:"解：φ 是电压与电流的相位差，cosφ 称为功率因数。"},
-      {type:"solve", q:"有功功率 P = 800W、电压 220V、cosφ = 0.8，求电流。", answerText:"≈4.55 A",
-       explanation:"解：P = V·I·cosφ → I = P/(V·cosφ) = 800/(220×0.8) = 800/176 ≈ 4.55 A。"}
+      {type:"fill", q:"串联谐振电路的品质因数 Q = ω₀L/____。", answers:["R"], answerText:"R",
+       explanation:"串联谐振品质因数 Q = ω₀L/R = 1/(ω₀CR) = (1/R)·√(L/C)。"},
+      {type:"fill", q:"通频带 BW = f₀/____（用 Q 表示）。", answers:["Q"], answerText:"Q",
+       explanation:"通频带 BW = f₀/Q（或角频率形式 BW_ω = ω₀/Q），Q 越大通频带越窄。"},
+      {type:"solve", q:"串联谐振电路 f₀ = 1000Hz、Q = 50，求通频带 BW。", answerText:"20 Hz",
+       explanation:"解：BW = f₀/Q = 1000/50 = 20 Hz。"},
+      {type:"solve", q:"串联谐振电路 R = 10Ω、L = 0.1H、C = 10μF，求品质因数 Q。", answerText:"10",
+       explanation:"解：ω₀ = 1/√(LC) = 1/√(0.1×10×10⁻⁶) = 1000 rad/s。\nQ = ω₀L/R = 1000×0.1/10 = 10。"},
+      {type:"fill", q:"并联谐振时，回路阻抗 ____（填“最大”或“最小”）。", answers:["最大"], answerText:"最大",
+       explanation:"并联谐振时回路阻抗最大，端口电压也最大（与串联谐振相反）。"},
+      {type:"solve", q:"Q 值越大，电路的选择性越好还是越差？通频带如何变化？", answerText:"选择性越好，通频带越窄",
+       explanation:"解：Q 越大选择性越好，通频带越窄，能更好地选出谐振频率附近的信号。"},
+      {type:"solve", q:"串联谐振电路 Q = 100、f₀ = 1000Hz，求通频带 BW。", answerText:"10 Hz",
+       explanation:"解：BW = f₀/Q = 1000/100 = 10 Hz。"},
+      {type:"solve", q:"品质因数 Q 的物理意义是什么？", answerText:"谐振时电路储能与每周期耗能之比的 2π 倍，反映选择性的好坏",
+       explanation:"解：Q 反映谐振回路储存能量与耗散能量的对比关系，Q 越大损耗越小、选择性越尖锐。"}
     ]
   },
   {
-    id:28, title:"三相电路初步", sub:"对称三相",
+    id:27, title:"第11章·对称三相电路（Y）", sub:"星形连接与三相四线制",
     questions:[
-      {type:"choice", q:"三相电源的三个电压彼此之间的相位差是？", options:["120°","90°","180°","60°"], answer:0,
-       explanation:"对称三相电源的三个电压幅值相等、频率相同、相位互差 120°。"},
+      {type:"fill", q:"三相电源的三个电压彼此之间的相位差是 ____。", answers:["120度","120°","120"], answerText:"120°",
+       explanation:"对称三相电源三个电压幅值相等、频率相同、相位互差 120°。"},
       {type:"fill", q:"我国低压配电系统的线电压是 ____ V。", answers:["380","380V"], answerText:"380 V",
        explanation:"我国低压三相四线制线电压为 380V。"},
       {type:"fill", q:"我国低压配电系统的相电压是 ____ V。", answers:["220","220V"], answerText:"220 V",
        explanation:"相电压（每相对中性线）为 220V，线电压为 380V。"},
       {type:"fill", q:"星形（Y）连接中，线电压 = ____ × 相电压。", answers:["√3","根号3","1.732"], answerText:"√3",
-       explanation:"星形连接：U_线 = √3 × U_相，且线电压超前对应相电压 30°。"},
+       explanation:"星形连接：U_线 = √3×U_相，且线电压超前对应相电压 30°。"},
       {type:"solve", q:"相电压 220V，星形连接时求线电压。", answerText:"≈380 V",
-       explanation:"解：U_线 = √3 × 220 ≈ 380 V。"},
+       explanation:"解：U_线 = √3×220 ≈ 380 V。"},
       {type:"solve", q:"三相负载对称且作星形连接时，中性线电流是多少？", answerText:"零",
-       explanation:"解：对称时三个相电流互差 120°、大小相等，合成后中性线电流为零。"},
-      {type:"solve", q:"三相四线制中，中性线的主要作用是什么？", answerText:"保持各相电压对称、不平衡时提供回路",
-       explanation:"解：中性线让不对称负载也能保持相电压基本对称，是安全运行的重要保障，不能随意断开。"},
+       explanation:"解：对称时三个相电流大小相等、互差 120°，合成后中性线电流为零。"},
+      {type:"solve", q:"三相四线制中，中性线的主要作用是什么？", answerText:"保持各相电压对称，不平衡时提供电流回路",
+       explanation:"解：中性线让不对称负载也能保持相电压基本对称，是不平衡负载电流的回路，不能随意断开。"},
       {type:"solve", q:"三相四线制线电压为 380V，求相电压。", answerText:"220 V",
        explanation:"解：U_相 = U_线/√3 = 380/1.732 ≈ 220 V。"}
     ]
   },
   {
-    id:29, title:"综合复习（一）·直流", sub:"直流电路全回顾",
+    id:28, title:"第11章·三相电路（Δ）与功率", sub:"三角形连接与三相功率",
     questions:[
-      {type:"choice", q:"KCL 和 KVL 分别体现了哪两条守恒规律？", options:["电荷守恒、能量守恒","能量守恒、电荷守恒","都是电荷守恒","都是能量守恒"], answer:0,
-       explanation:"KCL 是电荷守恒，KVL 是能量（电势）守恒。"},
-      {type:"fill", q:"两个 6Ω 电阻并联后，再与 3Ω 电阻串联，总电阻是 ____ Ω。", answers:["6","6Ω"], answerText:"6 Ω",
-       explanation:"6∥6 = 3Ω，3 + 3 = 6Ω。"},
-      {type:"fill", q:"4Ω 与 12Ω 电阻并联接 6V 电源，总电流是 ____ A。", answers:["2","2A"], answerText:"2 A",
-       explanation:"并联总电阻 R = 4×12/(4+12) = 3Ω，I = V/R = 6/3 = 2 A。"},
-      {type:"fill", q:"电阻 5Ω、电流 2A，它两端的电压是 ____ V。", answers:["10","10V"], answerText:"10 V",
-       explanation:"V = I·R = 2 × 5 = 10 V。"},
-      {type:"solve", q:"12V 电源串联 2Ω 和 4Ω 电阻，求 2Ω 电阻两端的电压。", answerText:"4 V",
-       explanation:"解：分压：V = 12 × 2/(2+4) = 4 V。"},
-      {type:"solve", q:"10V 电压源串联 4Ω，再接 6Ω 负载，用戴维南定理求负载电压。", answerText:"6 V",
-       explanation:"解：Vth=10V、Rth=4Ω，负载电压 = 10×6/(4+6) = 6 V。"},
-      {type:"solve", q:"线性电路中，8V 源单独作用时某支路电流 2A，另一 2V 源单独作用时该支路电流 −0.5A，求总电流。", answerText:"1.5 A",
-       explanation:"解：2 + (−0.5) = 1.5 A。"},
-      {type:"solve", q:"关联参考方向下，电压 9V、电流 3A，求元件吸收的功率。", answerText:"27 W",
-       explanation:"解：P = V·I = 9 × 3 = 27 W。"}
+      {type:"fill", q:"三角形（Δ）连接中，线电流 = ____ × 相电流。", answers:["√3","根号3","1.732"], answerText:"√3",
+       explanation:"Δ 连接：I_线 = √3×I_相，且线电流滞后对应相电流 30°。"},
+      {type:"fill", q:"三角形（Δ）连接中，线电压与相电压 ____（填“相等”或“不相等”）。", answers:["相等"], answerText:"相等",
+       explanation:"Δ 连接中每相直接接在两线之间，所以线电压 = 相电压。"},
+      {type:"solve", q:"对称三相负载作 Δ 连接，相电流 10A，求线电流。", answerText:"≈17.3 A",
+       explanation:"解：I_线 = √3×I_相 = 1.732×10 ≈ 17.3 A。"},
+      {type:"solve", q:"对称三相电路，线电压 380V、线电流 10A、cosφ=0.8，求三相总有功功率。", answerText:"≈5265 W",
+       explanation:"解：P = √3·U_线·I_线·cosφ = 1.732×380×10×0.8 ≈ 5265 W。"},
+      {type:"fill", q:"对称三相总有功功率 P = √3·U_线·I_线·____。", answers:["cosφ","功率因数"], answerText:"cosφ",
+       explanation:"三相总有功功率 P = √3·U_线·I_线·cosφ，cosφ 为功率因数。"},
+      {type:"solve", q:"三相总视在功率 S = √3·U_线·I_线，线电压 380V、线电流 10A，求 S。", answerText:"≈6582 VA",
+       explanation:"解：S = √3×380×10 = 1.732×380×10 ≈ 6582 VA。"},
+      {type:"solve", q:"总结 Y 连接与 Δ 连接时，线电压/相电压、线电流/相电流的关系。", answerText:"Y：U_线=√3U_相，I_线=I_相；Δ：U_线=U_相，I_线=√3I_相",
+       explanation:"解：\nY 连接：U_线=√3·U_相（超前30°），I_线=I_相。\nΔ 连接：U_线=U_相，I_线=√3·I_相（滞后30°）。"},
+      {type:"solve", q:"对称三相负载作 Y 连接，线电压 380V，每相为 10Ω 纯电阻，求线电流。", answerText:"22 A",
+       explanation:"解：相电压 U_相 = 380/√3 = 220V。\n相电流 = 220/10 = 22A，Y 连接中线电流 = 相电流 = 22 A。"}
     ]
   },
   {
-    id:30, title:"综合复习（二）·全章", sub:"含交流与暂态",
+    id:29, title:"综合复习（一）·直流与定理", sub:"直流电路全回顾",
     questions:[
-      {type:"choice", q:"串联谐振时，电路阻抗？", options:["最小","最大","无穷大","为零"], answer:0,
+      {type:"fill", q:"KCL 体现 ____ 守恒，KVL 体现 ____ 守恒。", answers:["电荷 能量"], answerText:"电荷、能量",
+       explanation:"KCL 是电荷守恒，KVL 是能量（电势）守恒。"},
+      {type:"fill", q:"两个 6Ω 电阻并联后，再与 3Ω 电阻串联，总电阻是 ____ Ω。", answers:["6","6Ω"], answerText:"6 Ω",
+       explanation:"6∥6 = 3Ω，3+3 = 6Ω。"},
+      {type:"fill", q:"4Ω 与 12Ω 电阻并联接 6V 电源，总电流是 ____ A。", answers:["2","2A"], answerText:"2 A",
+       explanation:"并联总电阻 R = 4×12/(4+12) = 3Ω，I = V/R = 6/3 = 2 A。"},
+      {type:"fill", q:"电阻 5Ω、电流 2A，它两端的电压是 ____ V。", answers:["10","10V"], answerText:"10 V",
+       explanation:"V = I·R = 2×5 = 10 V。"},
+      {type:"solve", q:"12V 电源串联 2Ω 和 4Ω 电阻，求 2Ω 电阻两端的电压。", answerText:"4 V",
+       explanation:"解：分压：V = 12×2/(2+4) = 4 V。"},
+      {type:"solve", q:"10V 电压源串联 4Ω，再接 6Ω 负载，用戴维南定理求负载电压。", answerText:"6 V",
+       explanation:"解：Vth=10V、Rth=4Ω，负载电压 = 10×6/(4+6) = 6 V。"},
+      {type:"solve", q:"线性电路中，8V 源单独作用时某支路电流 2A，另一 2V 源单独作用时该支路电流 −0.5A，求总电流。", answerText:"1.5 A",
+       explanation:"解：叠加：2 + (−0.5) = 1.5 A。"},
+      {type:"solve", q:"关联参考方向下，电压 9V、电流 3A，求元件吸收的功率。", answerText:"27 W",
+       explanation:"解：P = V·I = 9×3 = 27 W。"}
+    ]
+  },
+  {
+    id:30, title:"综合复习（二）·暂态与正弦", sub:"含交流与暂态",
+    questions:[
+      {type:"fill", q:"串联谐振时，电路阻抗 ____（填“最小”或“最大”）。", answers:["最小"], answerText:"最小",
        explanation:"谐振时感抗容抗抵消，阻抗最小，等于电阻 R。"},
       {type:"fill", q:"电容 2F、电压 6V，储存的能量是 ____ J。", answers:["36","36J"], answerText:"36 J",
-       explanation:"W = ½CV² = ½ × 2 × 36 = 36 J。"},
+       explanation:"W = ½CV² = ½×2×36 = 36 J。"},
       {type:"fill", q:"电感 3H、电流 2A，储存的能量是 ____ J。", answers:["6","6J"], answerText:"6 J",
-       explanation:"W = ½LI² = ½ × 3 × 4 = 6 J。"},
+       explanation:"W = ½LI² = ½×3×4 = 6 J。"},
       {type:"fill", q:"R = 5kΩ、C = 200μF，时间常数 τ = ____ s。", answers:["1","1s"], answerText:"1 s",
-       explanation:"τ = RC = 5×10³ × 200×10⁻⁶ = 1 s。"},
+       explanation:"τ = RC = 5×10³×200×10⁻⁶ = 1 s。"},
       {type:"solve", q:"正弦电压最大值 156V，求有效值。", answerText:"≈110 V",
        explanation:"解：Vrms = 156/√2 ≈ 110 V。"},
       {type:"solve", q:"L = 0.2H、f = 50Hz，求感抗 X_L。", answerText:"≈62.8 Ω",
