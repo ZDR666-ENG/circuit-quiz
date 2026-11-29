@@ -97,7 +97,10 @@
     document.getElementById("btn-next").disabled = currentQ===total-1;
 
     var card = document.getElementById("q-card");
-    var html = '<div class="q-tag">'+typeName(q.type)+'</div><div class="q-text">'+esc(q.q)+'</div>';
+    var html = '<div class="q-tag">'+typeName(q.type)+'</div>';
+    var fig = (day.figs && q.fig) ? day.figs[q.fig] : null;
+    if(fig){ html += '<div class="q-fig">'+fig+'</div>'; }
+    html += '<div class="q-text">'+esc(q.q)+'</div>';
 
     if(q.type==="choice"){
       html += '<div class="options" id="opts">';
@@ -299,8 +302,10 @@
     items.forEach(function(it){
       var d = document.createElement("div");
       d.className="wrong-item";
+      var fig = (it.day.figs && it.q.fig) ? it.day.figs[it.q.fig] : null;
       d.innerHTML =
         '<div class="w-day">第 '+it.day.id+' 天 · '+it.day.title+' · 第 '+(it.i+1)+' 题 · '+typeName(it.q.type)+'</div>'+
+        (fig ? '<div class="q-fig">'+fig+'</div>' : '')+
         '<div class="w-q">'+esc(it.q.q)+'</div>'+
         (it.q.answerText ? '<div><b>答案：</b>'+esc(it.q.answerText)+'</div>' : '')+
         '<details style="margin-top:8px"><summary>查看解析</summary><div style="white-space:pre-wrap;margin-top:6px;color:#444">'+esc(it.q.explanation)+'</div></details>'+

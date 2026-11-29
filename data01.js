@@ -65,44 +65,52 @@ window.DAYS.push(
   },
   {
     id:4, title:"基尔霍夫电流定律 KCL", sub:"节点电流",
+    figs:{
+      node:"<svg viewBox='0 0 300 180' xmlns='http://www.w3.org/2000/svg'><circle cx='150' cy='90' r='4.5' fill='#333'/><line x1='150' y1='90' x2='150' y2='20' stroke='#333' stroke-width='2'/><line x1='28' y1='90' x2='150' y2='90' stroke='#333' stroke-width='2'/><line x1='150' y1='90' x2='272' y2='90' stroke='#333' stroke-width='2'/><line x1='150' y1='90' x2='150' y2='160' stroke='#333' stroke-width='2'/><text x='162' y='50' font-size='14' fill='#333'>I₁</text><text x='64' y='80' font-size='14' fill='#333'>I₂</text><text x='232' y='80' font-size='14' fill='#333'>I₃</text><text x='162' y='144' font-size='14' fill='#333'>I₄</text></svg>"
+    },
     questions:[
       {type:"choice", q:"基尔霍夫电流定律（KCL）的物理本质是？", options:["能量守恒","电荷守恒","动量守恒","质量守恒"], answer:1,
        explanation:"KCL 是电荷守恒定律的体现：电荷不能在节点处凭空产生或消失，所以流入等于流出。"},
       {type:"fill", q:"KCL：流入节点的电流之和 = ____ 节点的电流之和。", answers:["流出"], answerText:"流出",
        explanation:"KCL：在任一节点，流入的电流之和等于流出的电流之和。"},
-      {type:"fill", q:"某节点流入 6A，流出 2A 和 1A，第三条支路的电流是 ____ A（方向为流出）。", answers:["3","3A"], answerText:"3 A（流出）",
-       explanation:"设第三支路电流为 I（流出）。\n6 = 2 + 1 + I，得 I = 3A，方向为流出。"},
+      {type:"fill", q:"如左图节点，I₁=3A、I₂=4A 流入，I₃=2A 流出，则 I₄（流出）= ____ A。", fig:"node", answers:["5","5A"], answerText:"5 A",
+       explanation:"由 KCL：流入 = 流出。\n3 + 4 = 2 + I₄，得 I₄ = 5 A。"},
+      {type:"fill", q:"如左图节点，I₁=5A、I₂=2A 流入，I₄=4A 流出，则 I₃（流出）= ____ A。", fig:"node", answers:["3","3A"], answerText:"3 A",
+       explanation:"由 KCL：5 + 2 = I₃ + 4，得 I₃ = 3 A。"},
       {type:"fill", q:"串联电路中，各处电流的关系是 ____。", answers:["相等","相同"], answerText:"相等",
        explanation:"串联电路只有一条路径，各处电流相等。"},
-      {type:"solve", q:"某节点，两条支路流入 2A 和 3A，一条支路流出 5A。KCL 成立吗？", answerText:"成立",
-       explanation:"解：流入 = 2 + 3 = 5A，流出 = 5A，两者相等，KCL 成立。"},
-      {type:"solve", q:"某节点：支路1流入 5A，支路2流出 3A，支路3流入 2A。求第四条支路的电流大小和方向。", answerText:"4 A，流出",
-       explanation:"解：设第四支路电流为 I。\n流入合计 5 + 2 = 7A，流出合计 3 + I。\n由 KCL：7 = 3 + I，得 I = 4A（方向为流出）。"},
-      {type:"solve", q:"某节点：支路1流入 4A，支路2流出 1A，支路3流出 2A。这三个数据满足 KCL 吗？", answerText:"不满足",
+      {type:"solve", q:"如左图节点，I₁=6A 流入，I₃=2A、I₄=1A 流出，求 I₂ 的大小和方向。", fig:"node", answerText:"3 A，流出",
+       explanation:"解：设 I₂ 流入为正。\n6 + I₂ = 2 + 1 = 3，得 I₂ = −3 A。\n负号表示方向与假设相反，即 I₂ 为 3A、方向流出。"},
+      {type:"solve", q:"如左图节点，I₁=4A、I₂=3A 流入，I₃=2A 流出，求 I₄。", fig:"node", answerText:"5 A，流出",
+       explanation:"解：4 + 3 = 2 + I₄，得 I₄ = 5 A（方向流出）。"},
+      {type:"solve", q:"如左图节点，I₁=4A 流入，I₂=1A、I₃=2A 流出，这三个数据满足 KCL 吗？", fig:"node", answerText:"不满足",
        explanation:"解：流入 4A，流出 1 + 2 = 3A，两者不相等（4 ≠ 3），所以不满足 KCL。"},
-      {type:"solve", q:"某节点，I1 = 5A 流入，I2 = 2A 流入，要使 KCL 成立，第三条支路的电流是多少（方向如何）？", answerText:"7 A，流出",
-       explanation:"解：流入合计 5 + 2 = 7A，所以第三条支路必须流出 7A，KCL 才成立。"}
+      {type:"solve", q:"如左图节点，I₁=5A、I₂=2A 流入，求 I₃ + I₄ 的和。", fig:"node", answerText:"7 A",
+       explanation:"解：由 KCL，流入 = 流出，即 I₃ + I₄ = I₁ + I₂ = 5 + 2 = 7 A。"}
     ]
   },
   {
     id:5, title:"基尔霍夫电压定律 KVL", sub:"回路电压",
+    figs:{
+      loop:"<svg viewBox='0 0 300 180' xmlns='http://www.w3.org/2000/svg'><line x1='50' y1='50' x2='50' y2='80' stroke='#333' stroke-width='2'/><circle cx='50' cy='95' r='15' fill='#fff' stroke='#333' stroke-width='2'/><line x1='50' y1='110' x2='50' y2='140' stroke='#333' stroke-width='2'/><text x='50' y='90' text-anchor='middle' font-size='12' fill='#333'>+</text><text x='50' y='104' text-anchor='middle' font-size='12' fill='#333'>−</text><text x='18' y='99' text-anchor='middle' font-size='13' fill='#333'>Us</text><line x1='50' y1='50' x2='95' y2='50' stroke='#333' stroke-width='2'/><rect x='95' y='38' width='60' height='24' fill='#fff' stroke='#333' stroke-width='2'/><line x1='155' y1='50' x2='250' y2='50' stroke='#333' stroke-width='2'/><text x='125' y='32' text-anchor='middle' font-size='13' fill='#333'>R1</text><line x1='250' y1='50' x2='250' y2='82' stroke='#333' stroke-width='2'/><rect x='238' y='82' width='24' height='44' fill='#fff' stroke='#333' stroke-width='2'/><line x1='250' y1='126' x2='250' y2='140' stroke='#333' stroke-width='2'/><text x='272' y='106' font-size='13' fill='#333'>R2</text><line x1='50' y1='140' x2='250' y2='140' stroke='#333' stroke-width='2'/><path d='M143 134 L152 140 L143 146 Z' fill='#333'/><text x='128' y='130' text-anchor='middle' font-size='13' fill='#333'>I</text></svg>"
+    },
     questions:[
       {type:"choice", q:"基尔霍夫电压定律（KVL）的物理本质是？", options:["电荷守恒","能量守恒（电势）","质量守恒","动量守恒"], answer:1,
        explanation:"KVL 是能量守恒的体现：单位电荷沿闭合回路绕一圈，电势升高与降低的总和为零。"},
       {type:"fill", q:"KVL：沿任一闭合回路，电压的代数和等于 ____。", answers:["0","零"], answerText:"0",
        explanation:"KVL：沿任一闭合回路绕行一周，各元件电压的代数和等于零。"},
-      {type:"fill", q:"回路中电源 9V，一个电阻分压 4V，另一个电阻分压应为 ____ V。", answers:["5","5V"], answerText:"5 V",
-       explanation:"9 − 4 = 5V。串联回路中，各电阻电压之和等于电源电压。"},
+      {type:"fill", q:"如左图回路，Us=12V，R1 分压 5V，则 R2 分压 ____ V。", fig:"loop", answers:["7","7V"], answerText:"7 V",
+       explanation:"由 KVL：Us = U₁ + U₂，即 12 = 5 + U₂，得 U₂ = 7 V。"},
       {type:"fill", q:"串联电路的总电压等于各电阻电压之 ____。", answers:["和"], answerText:"和",
        explanation:"串联电路总电压等于各电阻电压之和，这正是 KVL 的应用。"},
-      {type:"solve", q:"一个回路中，电源电压 12V，两个电阻分别分压 5V 和 7V。KVL 成立吗？", answerText:"成立",
-       explanation:"解：12 = 5 + 7，电源提供的电压全部被两个电阻分掉，KVL 成立。"},
-      {type:"solve", q:"串联电路中，电源 24V，三个电阻分压分别为 8V、10V 和第三个，求第三个电阻分压。", answerText:"6 V",
-       explanation:"解：24 − 8 − 10 = 6V。"},
-      {type:"solve", q:"回路中电压源升压 15V，电阻 R1 降压 6V，R2 降压 4V，求 R3 的降压。", answerText:"5 V",
-       explanation:"解：15 − 6 − 4 = 5V。升压总量 = 降压总量。"},
-      {type:"solve", q:"12V 电源串联两个电阻 R1=4Ω、R2=8Ω，求各电阻电压，并验证 KVL。", answerText:"4V 和 8V",
-       explanation:"解：\n① 总电流 I = 12/(4+8) = 1 A。\n② V1 = I·R1 = 1×4 = 4V，V2 = 1×8 = 8V。\n③ 验证 KVL：4 + 8 = 12V，等于电源电压，成立。"}
+      {type:"solve", q:"如左图回路，Us=9V，R1 分压 4V，求 R2 的分压。", fig:"loop", answerText:"5 V",
+       explanation:"解：9 − 4 = 5 V。串联回路中，各电阻电压之和等于电源电压。"},
+      {type:"solve", q:"如左图回路，Us=24V，R1=8Ω、R2=4Ω，求电流 I 和各电阻电压，并验证 KVL。", fig:"loop", answerText:"I=2A，16V、8V",
+       explanation:"解：\n① 总电流 I = 24/(8+4) = 2 A。\n② U₁ = 2×8 = 16V，U₂ = 2×4 = 8V。\n③ 验证 KVL：16 + 8 = 24V，等于 Us，成立。"},
+      {type:"solve", q:"如左图回路，Us=15V，R1 降压 9V，求 R2 的降压。", fig:"loop", answerText:"6 V",
+       explanation:"解：15 − 9 = 6 V。升压总量 = 降压总量。"},
+      {type:"solve", q:"如左图回路，Us=12V，R1=4Ω、R2=8Ω，求各电阻电压，验证 KVL。", fig:"loop", answerText:"4V 和 8V",
+       explanation:"解：\n① 电流 I = 12/(4+8) = 1 A。\n② U₁ = 1×4 = 4V，U₂ = 1×8 = 8V。\n③ 4 + 8 = 12V，等于电源电压，KVL 成立。"}
     ]
   }
 );
